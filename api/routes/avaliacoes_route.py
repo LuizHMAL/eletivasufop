@@ -1,5 +1,8 @@
+import hashlib
 import json
 import os
+import re
+import time
 import urllib.request
 import urllib.error
 import uuid
@@ -7,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import List, Optional
 
-from fastapi import APIRouter, Header, HTTPException
+from fastapi import APIRouter, Header, HTTPException, Request
 from pydantic import BaseModel, Field
 
 router = APIRouter()
@@ -16,6 +19,23 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 LOCAL_STORE = DATA_DIR / "avaliacoes.json"
 TMP_STORE = Path("/tmp/avaliacoes_ufop.json")
 REDIS_KEY = "eletivasufop:avaliacoes:v1"
+
+LOCAL_RATELIMIT_STORE = DATA_DIR / "avaliacoes_ratelimit.json"
+TMP_RATELIMIT_STORE = Path("/tmp/avaliacoes_ratelimit.json")
+REDIS_RATELIMIT_KEY = "eletivasufop:avaliacoes_rl:v1"
+
+EMAIL_RE = re.compile(r"^[a-zA-Z0-9._%+\-]{1,64}@[a-zA-Z0-9.\-]{2,180}\.[a-zA-Z]{2,24}$")
+DISPOSABLE_DOMAINS = {
+    "mailinator.com", "tempmail.com", "temp-mail.org", "guerrillamail.com",
+    "10minutemail.com", "yopmail.com", "trashmail.com", "sharklasers.com",
+    "throwawaymail.com", "getnada.com", "dispostable.com", "maildrop.cc",
+}
+IP_COOLDOWN_SECONDS = 45
+IP_MAX_PER_HOUR = 3
+IP_MAX_PER_DAY = 5
+EMAIL_DEDUP_SECONDS = 24 * 3600
+MSG_DEDUP_SECONDS = 30 * 60
+_MEMORY_RATE_LOG: List[dict] = []
 
 LOCAL_METRICS_STORE = DATA_DIR / "metricas.json"
 TMP_METRICS_STORE = Path("/tmp/metricas_ufop.json")
@@ -32,6 +52,8 @@ class AvaliacaoCreate(BaseModel):
     formato_exportacao: Optional[str] = Field(default="pdf", max_length=30)
     total_cursadas: int = Field(default=0, ge=0)
     total_planejadas: int = Field(default=0, ge=0)
+    website: Optional[str] = Field(default="", max_length=200)
+    elapsed_ms: Optional[int] = Field(default=None)
 
 
 class AvaliacaoItem(BaseModel):
@@ -161,11 +183,128 @@ def _forward_to_google_sheets(item: dict) -> bool:
         return False
 
 
+def _get_client_ip(request: Request) -> str:
+    xff = (request.headers.get("x-forwarded-for") or "").strip()
+    if xff:
+        first = xff.split(",")[0].strip()
+        if first:
+            return first
+    xri = (request.headers.get("x-real-ip") or "").strip()
+    if xri:
+        return xri
+    if request.client and request.client.host:
+        return request.client.host
+    return "unknown"
+
+
+def _hash_token(value: str) -> str:
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()[:16]
+
+
+def _ratelimit_file_path() -> Path:
+    if os.getenv("VERCEL"):
+        return TMP_RATELIMIT_STORE
+    return LOCAL_RATELIMIT_STORE
+
+
+def _load_rate_log() -> List[dict]:
+    global _MEMORY_RATE_LOG
+    now = time.time()
+    cutoff = now - EMAIL_DEDUP_SECONDS
+    url, _ = _get_redis_config()
+    if url:
+        try:
+            raw = _redis_cmd(["GET", REDIS_RATELIMIT_KEY])
+            if raw:
+                data = json.loads(raw)
+                if isinstance(data, list):
+                    cleaned = [e for e in data if float(e.get("ts", 0)) >= cutoff]
+                    _MEMORY_RATE_LOG = cleaned
+                    return cleaned
+        except Exception:
+            pass
+    store = _ratelimit_file_path()
+    if store.exists():
+        try:
+            data = json.loads(store.read_text(encoding="utf-8"))
+            if isinstance(data, list):
+                cleaned = [e for e in data if float(e.get("ts", 0)) >= cutoff]
+                _MEMORY_RATE_LOG = cleaned
+                return cleaned
+        except Exception:
+            pass
+    _MEMORY_RATE_LOG = [e for e in _MEMORY_RATE_LOG if float(e.get("ts", 0)) >= cutoff]
+    return list(_MEMORY_RATE_LOG)
+
+
+def _save_rate_log(entries: List[dict]) -> None:
+    global _MEMORY_RATE_LOG
+    now = time.time()
+    cutoff = now - EMAIL_DEDUP_SECONDS
+    cleaned = [e for e in entries if float(e.get("ts", 0)) >= cutoff][-500:]
+    _MEMORY_RATE_LOG = cleaned
+    url, _ = _get_redis_config()
+    if url:
+        try:
+            _redis_cmd(["SET", REDIS_RATELIMIT_KEY, json.dumps(cleaned, ensure_ascii=False)])
+            return
+        except Exception:
+            pass
+    try:
+        store = _ratelimit_file_path()
+        store.parent.mkdir(parents=True, exist_ok=True)
+        store.write_text(json.dumps(cleaned, ensure_ascii=False), encoding="utf-8")
+    except Exception:
+        pass
+
+
 @router.post("/avaliacoes")
-def criar_avaliacao(payload: AvaliacaoCreate):
+def criar_avaliacao(payload: AvaliacaoCreate, request: Request):
+    # 1. Honeypot & bot-speed check: descarta silenciosamente sem poluir a planilha
+    if (payload.website or "").strip():
+        return {"ok": True, "id": "filtered", "armazenamento": "filtered", "google_sheets": False, "duplicada": True}
+    if payload.elapsed_ms is not None and payload.elapsed_ms < 800:
+        return {"ok": True, "id": "filtered", "armazenamento": "filtered", "google_sheets": False, "duplicada": True}
+
     email_clean = payload.email.strip().lower()
-    if "@" not in email_clean or "." not in email_clean.split("@")[-1]:
+    if not EMAIL_RE.match(email_clean):
         raise HTTPException(status_code=400, detail="Informe um e-mail válido.")
+    email_domain = email_clean.split("@")[-1]
+    if email_domain in DISPOSABLE_DOMAINS:
+        raise HTTPException(status_code=400, detail="Use um e-mail pessoal ou institucional válido (ex.: @aluno.ufop.edu.br).")
+
+    # 2. Anti-spam por IP, e-mail e mensagem repetida
+    now = time.time()
+    ip_hash = _hash_token(_get_client_ip(request))
+    email_hash = _hash_token(email_clean)
+    msg_norm = re.sub(r"\s+", " ", (payload.mensagem or "").strip().lower())
+    msg_hash = _hash_token(msg_norm) if len(msg_norm) >= 12 else ""
+
+    rate_log = _load_rate_log()
+
+    # Mesmo e-mail nas últimas 24h: libera o download sem duplicar na planilha
+    if any(e.get("email_hash") == email_hash and (now - float(e.get("ts", 0))) < EMAIL_DEDUP_SECONDS for e in rate_log):
+        return {
+            "ok": True,
+            "id": "already_submitted",
+            "armazenamento": "dedup",
+            "google_sheets": False,
+            "duplicada": True,
+            "mensagem_aviso": "Você já enviou uma avaliação nas últimas 24h — download liberado normalmente!",
+        }
+
+    # Limites por IP (burst de 45s, hora e dia)
+    ip_entries = [e for e in rate_log if e.get("ip_hash") == ip_hash]
+    if any((now - float(e.get("ts", 0))) < IP_COOLDOWN_SECONDS for e in ip_entries):
+        raise HTTPException(status_code=429, detail="Aguarde alguns segundos antes de enviar outra avaliação.")
+    if sum(1 for e in ip_entries if (now - float(e.get("ts", 0))) < 3600) >= IP_MAX_PER_HOUR:
+        raise HTTPException(status_code=429, detail="Limite de avaliações por hora atingido para esta rede. Tente novamente mais tarde.")
+    if len(ip_entries) >= IP_MAX_PER_DAY:
+        raise HTTPException(status_code=429, detail="Limite diário de avaliações atingido para esta rede.")
+
+    # Mensagem idêntica repetida em menos de 30 min (mesmo trocando de e-mail)
+    if msg_hash and any(e.get("msg_hash") == msg_hash and (now - float(e.get("ts", 0))) < MSG_DEDUP_SECONDS for e in rate_log):
+        raise HTTPException(status_code=429, detail="Avaliação duplicada detectada. Aguarde antes de enviar novamente.")
 
     nome_clean = (payload.nome or "").strip()
     item = {
@@ -188,6 +327,13 @@ def criar_avaliacao(payload: AvaliacaoCreate):
     items = items[:1000]
     storage = _save_all(items)
     enviado_sheets = _forward_to_google_sheets(item)
+    rate_log.append({
+        "ts": now,
+        "ip_hash": ip_hash,
+        "email_hash": email_hash,
+        "msg_hash": msg_hash,
+    })
+    _save_rate_log(rate_log)
     return {"ok": True, "id": item["id"], "armazenamento": storage, "google_sheets": enviado_sheets}
 
 

@@ -1,6 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
 import './ModalsAndAdmin.css';
+
+const LAST_REVIEW_STORAGE_KEY = 'eletivasufop_last_review_ts';
+const REVIEW_COOLDOWN_MS = 24 * 60 * 60 * 1000;
 
 export type ExportFormat = 'pdf' | 'csv' | 'json';
 
@@ -39,8 +42,24 @@ export const FeedbackDownloadModal: React.FC<FeedbackDownloadModalProps> = ({
   const [estrelas, setEstrelas] = useState(5);
   const [hoverStar, setHoverStar] = useState(0);
   const [mensagem, setMensagem] = useState('');
+  const [website, setWebsite] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
+  const [jaAvaliouRecentemente, setJaAvaliouRecentemente] = useState(false);
+  const openedAtRef = useRef<number>(Date.now());
+
+  useEffect(() => {
+    if (open) {
+      openedAtRef.current = Date.now();
+      setErro(null);
+      try {
+        const lastTs = Number(localStorage.getItem(LAST_REVIEW_STORAGE_KEY) || '0');
+        setJaAvaliouRecentemente(lastTs > 0 && Date.now() - lastTs < REVIEW_COOLDOWN_MS);
+      } catch {
+        setJaAvaliouRecentemente(false);
+      }
+    }
+  }, [open]);
 
   if (!open) return null;
 
@@ -71,10 +90,22 @@ export const FeedbackDownloadModal: React.FC<FeedbackDownloadModalProps> = ({
         formato_exportacao: formato,
         total_cursadas: totalCursadas,
         total_planejadas: totalPlanejadas,
+        website,
+        elapsed_ms: Date.now() - openedAtRef.current,
       });
+      try {
+        localStorage.setItem(LAST_REVIEW_STORAGE_KEY, String(Date.now()));
+      } catch {
+        // ignore storage errors
+      }
       onCompleteDownload(formato);
       onClose();
     } catch (err: unknown) {
+      if (axios.isAxiosError(err) && err.response?.status === 429) {
+        onCompleteDownload(formato);
+        onClose();
+        return;
+      }
       const msg =
         axios.isAxiosError(err) && err.response?.data?.detail
           ? String(err.response.data.detail)
@@ -101,6 +132,47 @@ export const FeedbackDownloadModal: React.FC<FeedbackDownloadModalProps> = ({
         </div>
 
         <form className="ufopModalBody" onSubmit={handleSubmit}>
+          {jaAvaliouRecentemente && (
+            <div
+              style={{
+                background: '#f0fdf4',
+                border: '1px solid #86efac',
+                borderRadius: 6,
+                padding: '10px 12px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 8,
+              }}
+            >
+              <span style={{ fontSize: '0.84rem', color: '#166534', fontWeight: 600 }}>
+                Você já enviou sua avaliação recentemente — obrigado!
+              </span>
+              <button
+                type="button"
+                className="ufopPrimaryBtn"
+                onClick={() => {
+                  onCompleteDownload(formato);
+                  onClose();
+                }}
+              >
+                Baixar {FORMAT_LABELS[formato]} direto
+              </button>
+            </div>
+          )}
+
+          {/* Campo honeypot invisível para bloquear bots de spam */}
+          <div style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }} aria-hidden="true">
+            <label htmlFor="fb-website">Website</label>
+            <input
+              id="fb-website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+            />
+          </div>
+
           {erro && <div className="ufopErrorBox">{erro}</div>}
 
           <div className="ufopField">
