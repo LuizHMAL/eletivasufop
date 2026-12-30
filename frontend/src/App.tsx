@@ -861,9 +861,11 @@ export function App() {
                     </div>
 
                     <div>
-                      <div className="drawerSectionTitle">Horários (HorarioAulas ICEA)</div>
+                      <div className="drawerSectionTitle">Em Breve · Horários e Professores</div>
                       <div className="horarioCard">
-                        Os horários e docentes do próximo semestre serão vinculados automaticamente assim que a PROGRAD publicar o período no <strong>HorarioAulas</strong>.
+                        <strong>Novidade em desenvolvimento:</strong> assim que a PROGRAD publicar o próximo semestre
+                        no <strong>HorarioAulas ICEA</strong>, você verá aqui os <strong>horários, turmas e professores</strong>,
+                        além de sugestões automáticas de matrícula filtradas pelo turno desejado (manhã, tarde ou noite).
                       </div>
                     </div>
 
@@ -936,9 +938,64 @@ export function App() {
       </main>
 
       <footer className="appFooter">
-        <span>Eletivas UFOP — Sistema de Planejamento de Matrícula</span>
-        <span>{activeCampusLabel} · Armazenamento local ativo</span>
+        <span>
+          <strong>Eletivas UFOP</strong> — Desenvolvido por{' '}
+          <a href="https://mypage-ivory.vercel.app/" target="_blank" rel="noopener noreferrer">
+            Luiz Henrique Meira
+          </a>
+        </span>
+        <span className="footerLinks">
+          <a href="https://mypage-ivory.vercel.app/" target="_blank" rel="noopener noreferrer">
+            Portfólio
+          </a>
+          {' · '}
+          <a
+            href="https://www.linkedin.com/in/luiz-henrique-meira-andrade-leite-23a9b1205"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+          {' · '}
+          <a href="https://github.com/LuizHMAL" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+        </span>
       </footer>
+
+      {/* Barra fixa inferior exclusiva para mobile (<= 1120px) para planejar/marcar sem rolar a página */}
+      {!loading && !error && abaPrincipal === 'planejador' && materiaDetalhes && (
+        <div className="mobileActionBar" role="region" aria-label="Ações rápidas da disciplina">
+          <div className="mobileActionMeta">
+            <span className="mobileActionCode">{materiaDetalhes.codigo}</span>
+            <span className="mobileActionName">{materiaDetalhes.nome}</span>
+          </div>
+          <div className="mobileActionBtns">
+            <button
+              type="button"
+              className={`mobileActionBtn ${
+                cursadas.has(materiaDetalhes.codigo) ? 'mobileActionBtnDone' : ''
+              }`}
+              onClick={() => handleAlternarCursadaNoDrawer(materiaDetalhes)}
+            >
+              {cursadas.has(materiaDetalhes.codigo) ? 'Cursada ✓' : 'Marcar Cursada'}
+            </button>
+            <button
+              type="button"
+              className={`mobileActionBtn mobileActionBtnPlan ${
+                !cursadas.has(materiaDetalhes.codigo) && planejadas.has(materiaDetalhes.codigo)
+                  ? 'mobileActionBtnPlanActive'
+                  : ''
+              }`}
+              onClick={() => handleTogglePlanejada(materiaDetalhes.codigo)}
+            >
+              {!cursadas.has(materiaDetalhes.codigo) && planejadas.has(materiaDetalhes.codigo)
+                ? 'Planejada ★'
+                : 'Planejar Próx. Sem.'}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

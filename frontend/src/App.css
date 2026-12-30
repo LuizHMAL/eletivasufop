@@ -592,24 +592,131 @@
   }
 
   .navRightActions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     width: 100%;
-    justify-content: flex-start;
-    gap: 0.4rem;
+    gap: 0.45rem;
   }
 
   .navTabs {
+    grid-column: 1 / -1;
     width: 100%;
   }
 
   .navTabBtn {
     flex: 1;
     text-align: center;
-    padding: 0.42rem 0.5rem;
+    padding: 0.45rem 0.5rem;
     font-size: 0.76rem;
   }
 
+  .exportWrapper {
+    width: 100%;
+  }
+
   .navActionBtn {
-    font-size: 0.74rem;
-    padding: 0.4rem 0.6rem;
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.75rem;
+    padding: 0.46rem 0.5rem;
+  }
+
+  .kpiActions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem;
+  }
+
+  .kpiMiniBtn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Barra fixa inferior de planejamento rápido (exclusiva para mobile/tablet <= 1120px) */
+.mobileActionBar {
+  display: none;
+}
+
+@media (max-width: 1120px) {
+  .appFooter {
+    padding-bottom: 6.2rem;
+  }
+
+  .mobileActionBar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    background: #ffffff;
+    border-top: 2px solid var(--ufop-primary);
+    box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.16);
+    padding: 0.65rem 0.85rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobileActionMeta {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  .mobileActionCode {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 800;
+    background: var(--ufop-primary);
+    color: #ffffff;
+    padding: 0.14rem 0.42rem;
+    flex-shrink: 0;
+  }
+
+  .mobileActionName {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #111827;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobileActionBtns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .mobileActionBtn {
+    font-family: 'Roboto', sans-serif;
+    padding: 0.58rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #111827;
+    cursor: pointer;
+  }
+
+  .mobileActionBtnDone {
+    background: #14532d;
+    border-color: #14532d;
+    color: #ffffff;
+  }
+
+  .mobileActionBtnPlan {
+    background: #ffffff;
+    border-color: var(--ufop-primary);
+    color: var(--ufop-primary);
+  }
+
+  .mobileActionBtnPlanActive {
+    background: var(--ufop-primary);
+    border-color: var(--ufop-primary);
+    color: #ffffff;
   }
 }
