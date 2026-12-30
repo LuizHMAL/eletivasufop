@@ -100,7 +100,7 @@
 
 .navRightActions {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: 0.5rem;
   flex-wrap: wrap;
 }
@@ -677,12 +677,27 @@
   }
 
   .mobileActionName {
+    flex: 1;
     font-size: 0.82rem;
     font-weight: 700;
     color: #111827;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .mobileActionClose {
+    margin-left: auto;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #111827;
+    width: 26px;
+    height: 26px;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
   }
 
   .mobileActionBtns {

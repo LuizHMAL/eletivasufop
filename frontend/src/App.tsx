@@ -108,10 +108,13 @@ export function App() {
   });
 
   const [codigoSelecionado, setCodigoSelecionado] = useState<string | null>(null);
+  const [mobileBarOpen, setMobileBarOpen] = useState(false);
   const [abaPrincipal, setAbaPrincipal] = useState<'planejador' | 'catalogo'>('planejador');
 
   const pdfInputRef = useRef<HTMLInputElement | null>(null);
   const exportMenuRef = useRef<HTMLDivElement | null>(null);
+  const mobileBarRef = useRef<HTMLDivElement | null>(null);
+  const pointerDownPosRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     const syncRoute = () => {
@@ -142,6 +145,33 @@ export function App() {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  // Fechar barra mobile ao tocar/clicar fora (sem fechar quando o usuário apenas arrasta/rola a tela)
+  useEffect(() => {
+    if (!mobileBarOpen) return;
+    const onPointerDown = (ev: PointerEvent) => {
+      pointerDownPosRef.current = { x: ev.clientX, y: ev.clientY };
+    };
+    const onPointerUp = (ev: PointerEvent) => {
+      const start = pointerDownPosRef.current;
+      pointerDownPosRef.current = null;
+      if (!start) return;
+      const dist = Math.hypot(ev.clientX - start.x, ev.clientY - start.y);
+      if (dist > 8) return; // foi arraste/scroll, não clique
+
+      const target = ev.target as HTMLElement | null;
+      if (!target) return;
+      if (mobileBarRef.current?.contains(target)) return;
+      if (target.closest('[role="button"]')) return;
+      setMobileBarOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown, true);
+    document.addEventListener('pointerup', onPointerUp, true);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown, true);
+      document.removeEventListener('pointerup', onPointerUp, true);
+    };
+  }, [mobileBarOpen]);
 
   const carregarMaterias = useCallback(
     async (gradeParam?: CodigoGrade, customListOverride?: GradeCustomizada[]) => {
@@ -780,7 +810,10 @@ export function App() {
                 cursadas={cursadas}
                 planejadas={planejadas}
                 onToggleMateria={handleToggleMateria}
-                onSelectMateriaDetalhes={(m) => setCodigoSelecionado(m.codigo)}
+                onSelectMateriaDetalhes={(m) => {
+                  setCodigoSelecionado(m.codigo);
+                  setMobileBarOpen(true);
+                }}
                 grade={grade}
                 customGrades={customGrades}
                 onMudarGrade={handleMudarGrade}
@@ -963,12 +996,25 @@ export function App() {
         </span>
       </footer>
 
-      {/* Barra fixa inferior exclusiva para mobile (<= 1120px) para planejar/marcar sem rolar a página */}
-      {!loading && !error && abaPrincipal === 'planejador' && materiaDetalhes && (
-        <div className="mobileActionBar" role="region" aria-label="Ações rápidas da disciplina">
+      {/* Barra fixa inferior exclusiva para mobile (<= 1120px) — abre ao tocar na disciplina e fecha ao clicar fora ou no X */}
+      {!loading && !error && abaPrincipal === 'planejador' && mobileBarOpen && materiaDetalhes && (
+        <div
+          ref={mobileBarRef}
+          className="mobileActionBar"
+          role="region"
+          aria-label="Ações rápidas da disciplina"
+        >
           <div className="mobileActionMeta">
             <span className="mobileActionCode">{materiaDetalhes.codigo}</span>
             <span className="mobileActionName">{materiaDetalhes.nome}</span>
+            <button
+              type="button"
+              className="mobileActionClose"
+              onClick={() => setMobileBarOpen(false)}
+              aria-label="Fechar barra da disciplina"
+            >
+              ×
+            </button>
           </div>
           <div className="mobileActionBtns">
             <button
