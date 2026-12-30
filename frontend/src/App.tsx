@@ -739,6 +739,7 @@ export function App() {
                 cursadas={cursadas}
                 planejadas={planejadas}
                 onToggleMateria={handleToggleMateria}
+                onTogglePlanejada={handleTogglePlanejada}
                 onSelectMateriaDetalhes={(m) => setCodigoSelecionado(m.codigo)}
                 grade={grade}
                 customGrades={customGrades}
