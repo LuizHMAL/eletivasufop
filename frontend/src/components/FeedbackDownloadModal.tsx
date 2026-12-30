@@ -1,0 +1,185 @@
+import React, { useState } from 'react';
+import axios from 'axios';
+import './ModalsAndAdmin.css';
+
+export type ExportFormat = 'pdf' | 'csv' | 'json';
+
+interface FeedbackDownloadModalProps {
+  open: boolean;
+  formato: ExportFormat;
+  cursoLabel: string;
+  totalCursadas: number;
+  totalPlanejadas: number;
+  apiBaseUrl: string;
+  onClose: () => void;
+  onCompleteDownload: (formato: ExportFormat) => void;
+}
+
+const STAR_LABELS = ['', 'Precisa melhorar', 'Razoável', 'Bom', 'Muito bom', 'Excelente!'];
+
+const FORMAT_LABELS: Record<ExportFormat, string> = {
+  pdf: 'PDF do Planejamento',
+  csv: 'Planilha (.csv)',
+  json: 'Backup Completo (.json)',
+};
+
+export const FeedbackDownloadModal: React.FC<FeedbackDownloadModalProps> = ({
+  open,
+  formato,
+  cursoLabel,
+  totalCursadas,
+  totalPlanejadas,
+  apiBaseUrl,
+  onClose,
+  onCompleteDownload,
+}) => {
+  const [email, setEmail] = useState('');
+  const [nome, setNome] = useState('');
+  const [compartilharNome, setCompartilharNome] = useState(false);
+  const [estrelas, setEstrelas] = useState(5);
+  const [hoverStar, setHoverStar] = useState(0);
+  const [mensagem, setMensagem] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
+
+  if (!open) return null;
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErro(null);
+
+    const emailClean = email.trim();
+    if (!emailClean || !emailClean.includes('@') || !emailClean.split('@')[1]?.includes('.')) {
+      setErro('Informe um e-mail válido para liberar o download.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      await axios.post(`${apiBaseUrl}/api/avaliacoes`, {
+        email: emailClean,
+        nome: compartilharNome ? nome.trim() : '',
+        compartilhar_nome: compartilharNome && nome.trim().length > 0,
+        estrelas,
+        mensagem: mensagem.trim(),
+        curso: cursoLabel,
+        formato_exportacao: formato,
+        total_cursadas: totalCursadas,
+        total_planejadas: totalPlanejadas,
+      });
+      onCompleteDownload(formato);
+      onClose();
+    } catch (err: unknown) {
+      const msg =
+        axios.isAxiosError(err) && err.response?.data?.detail
+          ? String(err.response.data.detail)
+          : 'Não foi possível enviar sua avaliação agora. Tente novamente.';
+      setErro(msg);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const activeStar = hoverStar || estrelas;
+
+  return (
+    <div className="ufopModalOverlay" onClick={onClose}>
+      <div className="ufopModalCard" onClick={(e) => e.stopPropagation()}>
+        <div className="ufopModalHeader">
+          <div>
+            <h3>Antes de baixar seu {FORMAT_LABELS[formato]}</h3>
+            <p>Leva 10 segundos e ajuda muito a melhorar o projeto!</p>
+          </div>
+          <button type="button" className="ufopModalClose" onClick={onClose} aria-label="Fechar">
+            ×
+          </button>
+        </div>
+
+        <form className="ufopModalBody" onSubmit={handleSubmit}>
+          {erro && <div className="ufopErrorBox">{erro}</div>}
+
+          <div className="ufopField">
+            <label htmlFor="fb-email">Seu e-mail *</label>
+            <input
+              id="fb-email"
+              type="email"
+              required
+              className="ufopInput"
+              placeholder="seu.nome@aluno.ufop.edu.br"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              disabled={submitting}
+            />
+          </div>
+
+          <div className="ufopField">
+            <label>O que achou da usabilidade? *</label>
+            <div className="ufopStarRow">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  className={`ufopStarBtn ${n <= activeStar ? 'ufopStarActive' : ''}`}
+                  onMouseEnter={() => setHoverStar(n)}
+                  onMouseLeave={() => setHoverStar(0)}
+                  onClick={() => setEstrelas(n)}
+                  aria-label={`${n} estrelas`}
+                >
+                  ★
+                </button>
+              ))}
+              <span className="ufopStarHint">{STAR_LABELS[activeStar]}</span>
+            </div>
+          </div>
+
+          <div className="ufopField">
+            <label htmlFor="fb-msg">Deixe uma mensagem rápida (opcional)</label>
+            <textarea
+              id="fb-msg"
+              rows={3}
+              className="ufopTextarea"
+              placeholder="Ex.: Ajudou muito a montar minha grade do próximo semestre!"
+              value={mensagem}
+              onChange={(e) => setMensagem(e.target.value)}
+              disabled={submitting}
+              maxLength={500}
+            />
+          </div>
+
+          <label className="ufopCheckRow">
+            <input
+              type="checkbox"
+              checked={compartilharNome}
+              onChange={(e) => setCompartilharNome(e.target.checked)}
+              disabled={submitting}
+            />
+            <span>
+              <strong>Quero compartilhar meu nome</strong> junto com minha avaliação (se desmarcado, sua avaliação fica
+              anônima).
+            </span>
+          </label>
+
+          {compartilharNome && (
+            <div className="ufopField">
+              <label htmlFor="fb-nome">Seu nome</label>
+              <input
+                id="fb-nome"
+                type="text"
+                className="ufopInput"
+                placeholder="Ex.: Ana Paula"
+                value={nome}
+                onChange={(e) => setNome(e.target.value)}
+                disabled={submitting}
+                maxLength={100}
+              />
+            </div>
+          )}
+
+          <button type="submit" className="ufopPrimaryBtn" disabled={submitting}>
+            {submitting ? 'Enviando e liberando download...' : `Enviar avaliação e baixar ${FORMAT_LABELS[formato]}`}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+};

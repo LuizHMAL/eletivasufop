@@ -1,11 +1,10 @@
 .gradeContainer {
-  background-color: #0b0c0e;
-  color: #f3f4f6;
+  background-color: var(--ufop-surface-bright);
+  color: var(--ufop-text);
   border-radius: 12px;
-  border: 1px solid #22252a;
-  padding: 1.5rem;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-  margin-bottom: 2rem;
+  border: 1px solid var(--ufop-outline-soft);
+  padding: 1.25rem;
+  box-shadow: 0 2px 10px rgba(35, 25, 25, 0.05);
   user-select: none;
 }
 
@@ -14,76 +13,72 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1.25rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #1f2228;
+  margin-bottom: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--ufop-outline-soft);
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.85rem;
 }
 
 .courseSelectorWrapper {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.85rem;
   flex-wrap: wrap;
-}
-
-.courseSelect {
-  background-color: #0b0c0e;
-  color: #ffffff;
-  border: 1.5px solid #ffffff;
-  padding: 0.45rem 2.2rem 0.45rem 0.85rem;
-  font-size: 0.92rem;
-  font-weight: 600;
-  border-radius: 4px;
-  cursor: pointer;
-  appearance: none;
-  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.75rem top 50%;
-  background-size: 0.65rem auto;
-}
-
-.courseSelect:focus {
-  outline: 2px solid #3b82f6;
+  width: 100%;
 }
 
 .gradeSelectorWrapper {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .gradeLabel {
-  font-size: 0.85rem;
-  color: #9ca3af;
-  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--ufop-text-muted);
+  font-weight: 700;
 }
 
 .gradeSelect {
-  background-color: #0b0c0e;
-  color: #38bdf8;
-  border: 1.5px solid #0284c7;
-  padding: 0.45rem 2.2rem 0.45rem 0.85rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  border-radius: 4px;
+  background-color: var(--ufop-surface);
+  color: var(--ufop-text);
+  border: 1px solid var(--ufop-outline-soft);
+  padding: 0.42rem 2rem 0.42rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 7px;
   cursor: pointer;
-  appearance: none;
-  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2338bdf8%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.75rem top 50%;
-  background-size: 0.65rem auto;
-  transition: all 0.15s ease;
+  max-width: 340px;
 }
 
 .gradeSelect:focus {
-  outline: 2px solid #38bdf8;
+  outline: 2px solid var(--ufop-primary);
+}
+
+.importInlineBtn {
+  background: var(--ufop-surface);
+  border: 1px solid var(--ufop-primary);
+  color: var(--ufop-primary);
+  padding: 0.4rem 0.75rem;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.importInlineBtn:hover {
+  background: var(--ufop-primary);
+  color: #ffffff;
 }
 
 .progressText {
-  font-size: 0.85rem;
-  color: #9ca3af;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ufop-text-muted);
+  margin-left: auto;
 }
 
 /* Quick Actions / Stats */
@@ -91,16 +86,16 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
   flex-wrap: wrap;
   gap: 0.75rem;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
 }
 
 .legendList {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.9rem;
   flex-wrap: wrap;
 }
 
@@ -108,73 +103,80 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  color: #9ca3af;
-  font-size: 0.82rem;
+  color: var(--ufop-text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 .legendDot {
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 3px;
   flex-shrink: 0;
 }
 
 .dotCursada {
-  background-color: #10b981;
-  box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
+  background-color: var(--ufop-success);
 }
 
 .dotDisponivel {
-  background-color: #f59e0b;
-  box-shadow: 0 0 6px rgba(245, 158, 11, 0.6);
+  background-color: var(--ufop-warning);
+}
+
+.dotPlanejada {
+  background-color: var(--ufop-primary);
 }
 
 .dotBloqueada {
-  background-color: #374151;
+  background-color: #d6ccc9;
 }
 
 .quickActions {
   display: flex;
   gap: 0.4rem;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .quickBtn {
-  background: #1e2229;
-  border: 1px solid #323842;
-  color: #cbd5e1;
-  padding: 0.32rem 0.6rem;
+  background: var(--ufop-surface);
+  border: 1px solid var(--ufop-outline-soft);
+  color: var(--ufop-text);
+  padding: 0.3rem 0.65rem;
   border-radius: 6px;
-  font-size: 0.78rem;
-  font-weight: 500;
+  font-size: 0.76rem;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.15s ease;
   white-space: nowrap;
 }
 
 .quickBtn:hover {
-  background: #2b313b;
-  color: #ffffff;
-  border-color: #4b5563;
+  background: var(--ufop-surface-container);
+  border-color: var(--ufop-outline);
 }
 
-/* Mobile Period Selector Bar */
+.quickBtnDanger {
+  color: var(--ufop-error);
+}
+
+/* Period Selector Bar */
 .periodSelectorBar {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 0.85rem;
-  padding: 0.4rem 0.6rem;
-  background: #121418;
-  border: 1px solid #1f2228;
+  margin-bottom: 0.95rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--ufop-surface);
+  border: 1px solid var(--ufop-outline-soft);
   border-radius: 8px;
   overflow: hidden;
 }
 
 .periodSelectorLabel {
   font-size: 0.78rem;
-  font-weight: 600;
-  color: #9ca3af;
+  font-weight: 700;
+  color: var(--ufop-text-muted);
   white-space: nowrap;
 }
 
@@ -182,7 +184,6 @@
   display: flex;
   gap: 0.35rem;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding: 2px 0;
   flex: 1;
@@ -193,21 +194,21 @@
 }
 
 .periodPill {
-  background: #1a1d23;
-  border: 1px solid #2b303c;
-  color: #94a3b8;
-  padding: 0.25rem 0.6rem;
+  background: var(--ufop-surface-bright);
+  border: 1px solid var(--ufop-outline-soft);
+  color: var(--ufop-text-muted);
+  padding: 0.25rem 0.62rem;
   border-radius: 6px;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.76rem;
+  font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
   transition: all 0.15s ease;
 }
 
 .periodPillActive {
-  background: #2563eb;
-  border-color: #3b82f6;
+  background: var(--ufop-primary);
+  border-color: var(--ufop-primary);
   color: #ffffff;
 }
 
@@ -215,101 +216,98 @@
   display: none;
   text-align: center;
   font-size: 0.75rem;
-  color: #64748b;
-  margin-bottom: 0.6rem;
+  color: var(--ufop-text-muted);
+  margin-bottom: 0.5rem;
 }
 
-/* Single Period Grid for Mobile */
 .singlePeriodGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 0.65rem;
-  padding: 0.5rem 0;
+  padding: 0.4rem 0;
 }
 
-/* 10 Columns Grid */
+/* Columns Grid */
 .gridScrollWrapper {
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
 }
 
 .gridColumns {
   display: grid;
-  grid-template-columns: repeat(10, minmax(115px, 1fr));
-  gap: 0.6rem;
-  min-width: 1180px;
+  gap: 0.55rem;
 }
 
 .column {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
 .columnHeader {
   text-align: center;
-  font-size: 1.05rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  color: #ffffff;
-  padding: 0.25rem 0;
-  border-bottom: 1px solid #272a31;
-  margin-bottom: 0.2rem;
+  letter-spacing: 0.04em;
+  color: var(--ufop-text-muted);
+  background: var(--ufop-surface-container);
+  padding: 0.35rem 0.25rem;
+  border-radius: 6px;
+  margin-bottom: 0.15rem;
 }
 
 /* Card representation */
 .materiaCard {
-  background-color: #14161a;
-  border: 1px solid #282b33;
-  border-radius: 6px;
+  background-color: var(--ufop-surface-bright);
+  border: 1.5px solid var(--ufop-outline-soft);
+  border-radius: 7px;
   padding: 0.55rem 0.45rem;
-  text-align: center;
+  text-align: left;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
-  min-height: 58px;
-  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 62px;
+  transition: all 0.16s ease;
   position: relative;
 }
 
 .materiaCard:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(35, 25, 25, 0.1);
 }
 
 .cardCodigo {
-  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   font-weight: 700;
-  color: #e5e7eb;
-  letter-spacing: 0.02em;
-  margin-bottom: 0.15rem;
+  color: var(--ufop-text);
+  margin-bottom: 0.2rem;
   line-height: 1.1;
   display: flex;
   align-items: center;
   gap: 0.25rem;
+  padding-right: 16px;
 }
 
 .cardNome {
-  font-size: 0.68rem;
-  line-height: 1.2;
-  color: #9ca3af;
-  text-transform: lowercase;
+  font-size: 0.7rem;
+  line-height: 1.22;
+  color: var(--ufop-text-muted);
   word-break: break-word;
 }
 
-/* Info button for touch / mobile */
 .infoBtn {
   position: absolute;
-  top: 3px;
-  right: 3px;
+  top: 4px;
+  right: 4px;
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  color: #9ca3af;
+  background: rgba(35, 25, 25, 0.08);
+  color: var(--ufop-text-muted);
   font-size: 10px;
   font-weight: 700;
   border: none;
@@ -318,134 +316,80 @@
   align-items: center;
   justify-content: center;
   line-height: 1;
-  transition: all 0.15s ease;
 }
 
 .infoBtn:hover {
-  background: #3b82f6;
+  background: var(--ufop-primary);
   color: #ffffff;
 }
 
-/* Card States */
-/* Cursada (Verde) */
+/* Card States matching Design System */
 .cardCursada {
-  background-color: #064e3b;
-  border-color: #10b981;
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.25);
+  background-color: var(--ufop-success-bg);
+  border-color: var(--ufop-success);
 }
 
 .cardCursada .cardCodigo {
-  color: #a7f3d0;
+  color: var(--ufop-success);
 }
 
 .cardCursada .cardNome {
-  color: #d1fae5;
+  color: #164e2e;
 }
 
-/* Disponível (Dourado/Amarelo brilhante) */
 .cardDisponivel {
-  background-color: #291c0a;
-  border-color: #f59e0b;
-  box-shadow: 0 0 8px rgba(245, 158, 11, 0.25);
-}
-
-.cardDisponivel:hover {
-  border-color: #fbbf24;
-  box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+  background-color: var(--ufop-warning-bg);
+  border-color: var(--ufop-warning);
 }
 
 .cardDisponivel .cardCodigo {
-  color: #fde68a;
+  color: var(--ufop-warning);
 }
 
 .cardDisponivel .cardNome {
-  color: #fef3c7;
+  color: #6c3b00;
 }
 
-/* Bloqueada (Cinza neutro) */
+.cardPlanejada {
+  background-color: var(--ufop-primary);
+  border-color: var(--ufop-primary);
+  box-shadow: 0 3px 10px rgba(91, 2, 17, 0.28);
+}
+
+.cardPlanejada .cardCodigo,
+.cardPlanejada .cardNome {
+  color: #ffffff;
+}
+
+.cardPlanejada .infoBtn {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
 .cardBloqueada {
-  background-color: #121316;
-  border-color: #22242a;
-  opacity: 0.85;
+  background-color: var(--ufop-surface);
+  border-color: var(--ufop-outline-soft);
+  opacity: 0.78;
 }
 
 .cardBloqueada:hover {
-  border-color: #3b82f6;
   opacity: 1;
+  border-color: var(--ufop-outline);
 }
 
-.checkIcon {
-  font-size: 0.75rem;
-  color: #34d399;
+.checkIcon,
+.planIcon {
+  font-size: 0.72rem;
   font-weight: 900;
 }
 
-/* Mobile Breakpoints */
 @media (max-width: 768px) {
   .gradeContainer {
-    padding: 1rem 0.75rem;
-    border-radius: 8px;
-    margin-bottom: 1.5rem;
-  }
-
-  .topBar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-    padding-bottom: 0.75rem;
-  }
-
-  .courseSelectorWrapper {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.5rem;
-  }
-
-  .courseSelect,
-  .gradeSelect {
-    width: 100%;
-    font-size: 0.85rem;
-    padding: 0.4rem 2rem 0.4rem 0.65rem;
-  }
-
-  .gradeSelectorWrapper {
-    width: 100%;
-    justify-content: space-between;
+    padding: 0.9rem 0.75rem;
   }
 
   .progressText {
-    text-align: center;
-    font-size: 0.8rem;
-  }
-
-  .actionBar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.6rem;
-  }
-
-  .legendList {
-    justify-content: flex-start;
-    gap: 0.6rem;
-    font-size: 0.75rem;
-  }
-
-  .quickActions {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 4px;
-    width: 100%;
-  }
-
-  .quickActions::-webkit-scrollbar {
-    display: none;
-  }
-
-  .quickBtn {
-    padding: 0.35rem 0.65rem;
-    font-size: 0.75rem;
+    margin-left: 0;
   }
 
   .swipeHint {

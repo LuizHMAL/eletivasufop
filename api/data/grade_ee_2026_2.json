@@ -1,0 +1,1359 @@
+{
+  "curso": "ENGENHARIA ELÉTRICA (BACHARELADO) - 2026/2(currículo 2)",
+  "campus": "CAMPUS JOAO MONLEVADE",
+  "curriculo": "2026/2",
+  "disciplinas": {
+    "CEA038": {
+      "nome": "Quimica Geral",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "30/0",
+      "cha": 36,
+      "aulas": {
+        "t": 2,
+        "p": 0
+      }
+    },
+    "CEA039": {
+      "nome": "Quimica Geral Experimental",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "30/0",
+      "cha": 36,
+      "aulas": {
+        "t": 0,
+        "p": 2
+      }
+    },
+    "CEA049": {
+      "nome": "Geometria Analitica e Algebra Linear",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "CEA050": {
+      "nome": "Calculo Diferencial e Integral I",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "CSI030": {
+      "nome": "Programacao de Computadores I",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "EAD707": {
+      "nome": "Comunicacao e Expressao",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "30/0",
+      "cha": 36,
+      "aulas": {
+        "t": 2,
+        "p": 0
+      }
+    },
+    "ELT204": {
+      "nome": "Introducao a Engenharia Eletrica",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "30/0",
+      "cha": 36,
+      "aulas": {
+        "t": 2,
+        "p": 0
+      }
+    },
+    "ELT458": {
+      "nome": "Metodologia da Pesquisa",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "30/0",
+      "cha": 36,
+      "aulas": {
+        "t": 2,
+        "p": 0
+      }
+    },
+    "CEA051": {
+      "nome": "Calculo Diferencial e Integral II",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA049",
+        "CEA050"
+      ],
+      "periodo": 2,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "CEA055": {
+      "nome": "Estatistica e Probabilidade",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA050"
+      ],
+      "periodo": 2,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "CEA061": {
+      "nome": "Fisica I",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA049",
+        "CEA050"
+      ],
+      "periodo": 2,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "CSI488": {
+      "nome": "Algoritmos e Estrutura de Dados I",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CSI030"
+      ],
+      "periodo": 2,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT102": {
+      "nome": "Desenho Computacional",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 2,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "CEA052": {
+      "nome": "Calculo Diferencial e Integral III",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA051"
+      ],
+      "periodo": 3,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "CEA056": {
+      "nome": "Introducao as Equacoes Diferenciais Ordinarias",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA051"
+      ],
+      "periodo": 3,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "CEA062": {
+      "nome": "Fisica II",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA038",
+        "CEA039",
+        "CEA051",
+        "CEA061"
+      ],
+      "periodo": 3,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "CEA063": {
+      "nome": "Fisica III",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA038",
+        "CEA039",
+        "CEA051",
+        "CEA055",
+        "CEA061"
+      ],
+      "periodo": 3,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT341": {
+      "nome": "Principios de Eletronica Digital",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CSI030"
+      ],
+      "periodo": 3,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "CEA057": {
+      "nome": "Metodos Matematicos Aplicados a Engenharia Eletrica",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA052",
+        "CEA056"
+      ],
+      "periodo": 4,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "CEA064": {
+      "nome": "Fisica IV",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA052",
+        "CEA056",
+        "CEA062",
+        "CEA063"
+      ],
+      "periodo": 4,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "CSI148": {
+      "nome": "Analise Numerica",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CSI030"
+      ],
+      "periodo": 4,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "CSI203": {
+      "nome": "Organizacao e Arquitetura de Computadores I",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CSI030"
+      ],
+      "periodo": 4,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT552": {
+      "nome": "Circuitos Eletricos I",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA056",
+        "CEA062"
+      ],
+      "periodo": 4,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "CEA065": {
+      "nome": "Mecanica Quantica Aplicada",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA057",
+        "CEA064"
+      ],
+      "periodo": 5,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ELT502": {
+      "nome": "Eletromagnetismo",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA052",
+        "CEA062"
+      ],
+      "periodo": 5,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ELT555": {
+      "nome": "Modelagem e Analise de Sistemas Lineares",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA057",
+        "CEA063",
+        "ELT552"
+      ],
+      "periodo": 5,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ELT562": {
+      "nome": "Sinais e Sistemas",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA056"
+      ],
+      "periodo": 5,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT563": {
+      "nome": "Circuitos Eletricos II",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ELT552"
+      ],
+      "periodo": 5,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT112": {
+      "nome": "Maquinas Eletricas I",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ELT502",
+        "ELT563"
+      ],
+      "periodo": 6,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT114": {
+      "nome": "Sistemas de Controle I",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ELT555",
+        "ELT562"
+      ],
+      "periodo": 6,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT561": {
+      "nome": "Eletronica I",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ELT552"
+      ],
+      "periodo": 6,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT573": {
+      "nome": "Sistemas de Potencia I",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ELT563"
+      ],
+      "periodo": 6,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ELT582": {
+      "nome": "Fundamentos de Comunicacoes",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ELT562"
+      ],
+      "periodo": 6,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT113": {
+      "nome": "Maquinas Eletricas II",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ELT112"
+      ],
+      "periodo": 7,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT115": {
+      "nome": "Eletronica II",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ELT555",
+        "ELT561"
+      ],
+      "periodo": 7,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT580": {
+      "nome": "Microprocessadores e Microcontroladores",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CSI203",
+        "ELT561"
+      ],
+      "periodo": 7,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT583": {
+      "nome": "Sistemas de Potencia II",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ELT573"
+      ],
+      "periodo": 7,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "EAD344": {
+      "nome": "Teoria da Administracao I",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 8,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ELT147": {
+      "nome": "Eletronica Embarcada",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ELT580"
+      ],
+      "periodo": 8,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT581": {
+      "nome": "Eletronica de Potencia",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ELT115"
+      ],
+      "periodo": 8,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT671": {
+      "nome": "Processamento Digital de Sinais",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ELT562"
+      ],
+      "periodo": 8,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "CSI548": {
+      "nome": "Redes de Computadores I",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CSI488"
+      ],
+      "periodo": 9,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT117": {
+      "nome": "Instrumentacao",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ELT115"
+      ],
+      "periodo": 9,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT590": {
+      "nome": "Acionamentos Eletricos",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ELT581"
+      ],
+      "periodo": 9,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT598": {
+      "nome": "Projeto em Engenharia Eletrica",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "EAD707",
+        "ELT458"
+      ],
+      "periodo": 9,
+      "chs": "30/0",
+      "cha": 36,
+      "aulas": {
+        "t": 2,
+        "p": 0
+      },
+      "horas_minimas": 2300
+    },
+    "GEP351": {
+      "nome": "Filosofia e Etica",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 9,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "CEA066": {
+      "nome": "Fundamentos de Ciencia do Ambiente",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA038",
+        "CEA039"
+      ],
+      "periodo": 10,
+      "chs": "30/0",
+      "cha": 36,
+      "aulas": {
+        "t": 2,
+        "p": 0
+      },
+      "horas_minimas": 900
+    },
+    "ELT116": {
+      "nome": "Informatica Industrial",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CSI030",
+        "CSI548"
+      ],
+      "periodo": 10,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT593": {
+      "nome": "Materiais Eletricos",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA038",
+        "CEA039",
+        "ELT502"
+      ],
+      "periodo": 10,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ELT594": {
+      "nome": "Projeto Integrador",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 10,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 0,
+        "p": 4
+      },
+      "horas_minimas": 2300
+    },
+    "ELT597": {
+      "nome": "Instalacoes Eletricas",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ELT563"
+      ],
+      "periodo": 10,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "CEA076": {
+      "nome": "Introducao a Libras",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "CSI472": {
+      "nome": "Inteligencia Computacional para Otimizacao",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "CSI488"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "CSI510": {
+      "nome": "Redes de Computadores II",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "CSI548"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT118": {
+      "nome": "Processamento Digital da Fala",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT562"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT119": {
+      "nome": "Topicos Especiais em Telecomunicacoes V",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT562"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT453": {
+      "nome": "Sistemas Multimidia",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT562"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT515": {
+      "nome": "Processamento Digital de Imagens",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT562"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT708": {
+      "nome": "Principios das Comunicacoes Digitais",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT582"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT709": {
+      "nome": "Propagacao de Ondas de Radio",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT502",
+        "ELT562"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT710": {
+      "nome": "Probabilidade e Processos Estocasticos para Engenharia",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "CEA052",
+        "CEA055"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ELT712": {
+      "nome": "Topicos Especiais em Telecomunicacoes",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT562"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT713": {
+      "nome": "Controle de Sistemas Multivariaveis",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT114"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT714": {
+      "nome": "Controle de Sistemas Nao Lineares",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT114"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ELT715": {
+      "nome": "Sistemas de Controle Estocasticos",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT114"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ELT716": {
+      "nome": "Sistemas de Controle II",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT114"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT717": {
+      "nome": "Identificacao de Sistemas",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT555",
+        "ELT562"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT718": {
+      "nome": "Controle Adaptativo",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT114"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ELT719": {
+      "nome": "Topicos Especiais em Sistemas de Controle",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT555"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT720": {
+      "nome": "Aterramentos Eletricos",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT502",
+        "ELT552"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT721": {
+      "nome": "Sistemas Eletricos Industriais",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT563"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ELT722": {
+      "nome": "Otimizacao de Sistemas Eletricos",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "CEA052"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ELT723": {
+      "nome": "Planejamento de Sistemas de Energia Eletrica",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT563"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ELT724": {
+      "nome": "Qualidade da Energia Eletrica",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT563"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT725": {
+      "nome": "Geracao de Energia Eletrica",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT563"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ELT726": {
+      "nome": "Distribuicao de Energia Eletrica",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT563"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ELT727": {
+      "nome": "Topicos Especiais em Sistemas Eletricos",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT563"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT728": {
+      "nome": "Controle de Acionamentos Eletricos",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT555"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ELT731": {
+      "nome": "Fundamentos de Engenharia Biomedica",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT341",
+        "ELT561",
+        "ELT562"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT732": {
+      "nome": "Processamento de Sinais Biologicos",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "CEA055",
+        "ELT562"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT733": {
+      "nome": "Topicos Especiais em Sistemas de Controle I",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT114"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ELT734": {
+      "nome": "Topicos Especiais em Sistemas de Controle II",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT114"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ELT735": {
+      "nome": "Topicos Especiais em Sistemas de Controle III",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT114"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ELT736": {
+      "nome": "Topicos Especiais em Sistemas de Controle IV",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT114"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT737": {
+      "nome": "Topicos Especiais em Sistemas Eletricos I",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT563"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT738": {
+      "nome": "Topicos Especiais em Sistemas Eletricos II",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT563"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT739": {
+      "nome": "Topicos Especiais em Sistemas Eletricos III",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT563"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT740": {
+      "nome": "Topicos Especiais em Sistemas Eletricos IV",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT563"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT741": {
+      "nome": "Topicos Especiais em Telecomunicacoes I",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT502"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ELT742": {
+      "nome": "Topicos Especiais em Telecomunicacoes II",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT562"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT743": {
+      "nome": "Topicos Especiais em Telecomunicacoes III",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT562"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ELT744": {
+      "nome": "Topicos Especiais em Telecomunicacoes IV",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT562"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 0,
+        "p": 4
+      }
+    },
+    "ELT745": {
+      "nome": "Linhas de Transmissao e Radiacao",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ELT502"
+      ],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    }
+  },
+  "atividades": [
+    {
+      "codigo": "ATV100",
+      "nome": "ATIVIDADE ACADEMICO CIENTIFICO-CULTURAL",
+      "carater": "OBRIGATORIA",
+      "chs": "75",
+      "prerequisitos": [],
+      "periodo": null
+    },
+    {
+      "codigo": "ATV300",
+      "nome": "ATIVIDADES EXTENSIONISTAS",
+      "carater": "OBRIGATORIA",
+      "chs": "380",
+      "prerequisitos": [],
+      "periodo": null
+    },
+    {
+      "codigo": "ATV500",
+      "nome": "ESTAGIO CURRICULAR OBRIGATORIO",
+      "carater": "OBRIGATORIA",
+      "chs": "160",
+      "prerequisitos": [],
+      "periodo": null,
+      "horas_minimas": 1800
+    },
+    {
+      "codigo": "ATV600",
+      "nome": "TRABALHO DE CONCLUSAO DE CURSO",
+      "carater": "OBRIGATORIA",
+      "chs": "35",
+      "prerequisitos": [],
+      "periodo": null
+    }
+  ],
+  "integralizacao": {
+    "Disciplinas Obrigatórias Disciplinas Eletivas Disciplinas Optativas Disciplinas Facultativas Atividades Extensão": 2850,
+    "Total": 3800
+  }
+}

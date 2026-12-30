@@ -1,0 +1,1475 @@
+{
+  "curso": "ENGENHARIA DE PRODUÇÃO (BACHARELADO) - 2019/1(currículo 2)",
+  "campus": "CAMPUS JOAO MONLEVADE",
+  "curriculo": "2019/1",
+  "disciplinas": {
+    "CEA001": {
+      "nome": "Geometria Analitica e Algebra Linear",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "CEA031": {
+      "nome": "Quimica Geral",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "CEA160": {
+      "nome": "Calculo Diferencial e Integral I",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "CSI030": {
+      "nome": "Programacao de Computadores I",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ENP100": {
+      "nome": "Introducao a Engenharia de Producao",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "30",
+      "cha": 36,
+      "aulas": {
+        "t": 2,
+        "p": 0
+      }
+    },
+    "ENP101": {
+      "nome": "Introducao a Metodologia da Pesquisa",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "30",
+      "cha": 36,
+      "aulas": {
+        "t": 2,
+        "p": 0
+      }
+    },
+    "CEA003": {
+      "nome": "Fisica I",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA160"
+      ],
+      "periodo": 2,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "CEA301": {
+      "nome": "Calculo Diferencial e Integral II",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA001",
+        "CEA160"
+      ],
+      "periodo": 2,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "CSI428": {
+      "nome": "Algoritmos e Estrutura de Dados I",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CSI030"
+      ],
+      "periodo": 2,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ENP004": {
+      "nome": "Expressao Grafica",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 2,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ENP152": {
+      "nome": "Etica e Responsabilidade Socioambiental",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 2,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "CEA006": {
+      "nome": "Calculo Diferencial e Integral III",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA160",
+        "CEA301"
+      ],
+      "periodo": 3,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "CEA007": {
+      "nome": "Fisica II",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA003",
+        "CEA301"
+      ],
+      "periodo": 3,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "CEA012": {
+      "nome": "Probabilidade",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA160",
+        "CEA301"
+      ],
+      "periodo": 3,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "CEA302": {
+      "nome": "Introducao as Equacoes Diferenciais Ordinarias",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA301"
+      ],
+      "periodo": 3,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP151": {
+      "nome": "Ciencia Tecnologia e Sociedade",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 3,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "CEA013": {
+      "nome": "Fisica III",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA006",
+        "CEA007"
+      ],
+      "periodo": 4,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "CEA020": {
+      "nome": "Estatistica",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA012"
+      ],
+      "periodo": 4,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "CEA404": {
+      "nome": "Calculo Numerico",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA007",
+        "CEA301",
+        "CEA302",
+        "CSI030"
+      ],
+      "periodo": 4,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ENP005": {
+      "nome": "Ergonomia",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 4,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 750
+    },
+    "ENP153": {
+      "nome": "Programacao Linear",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA001",
+        "CSI030",
+        "CSI428"
+      ],
+      "periodo": 4,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ENP014": {
+      "nome": "Organizacao do Trabalho",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ENP005"
+      ],
+      "periodo": 5,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP015": {
+      "nome": "Microeconomia",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA006",
+        "CEA020"
+      ],
+      "periodo": 5,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP017": {
+      "nome": "Teoria das Organizacoes",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ENP005"
+      ],
+      "periodo": 5,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP157": {
+      "nome": "Estatistica II",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA012",
+        "CEA020"
+      ],
+      "periodo": 5,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ENP160": {
+      "nome": "Otimizacao Combinatoria",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ENP153"
+      ],
+      "periodo": 5,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "CEA700": {
+      "nome": "Principios de Ciencias de Materiais",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA031"
+      ],
+      "periodo": 6,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ENP019": {
+      "nome": "Psicologia do Trabalho",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ENP014"
+      ],
+      "periodo": 6,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP022": {
+      "nome": "Gestao da Qualidade",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA020"
+      ],
+      "periodo": 6,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP154": {
+      "nome": "Planejamento Estrategico e Mercadologico",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ENP015"
+      ],
+      "periodo": 6,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1050
+    },
+    "ENP155": {
+      "nome": "Custos Industriais",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 6,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1200
+    },
+    "ENP023": {
+      "nome": "Engenharia Economica",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA012",
+        "CEA020",
+        "ENP015",
+        "ENP155"
+      ],
+      "periodo": 7,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP025": {
+      "nome": "Gestao do Conhecimento",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ENP017",
+        "ENP154"
+      ],
+      "periodo": 7,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP122": {
+      "nome": "Planejamento e Controle de Producao I",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 7,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1200
+    },
+    "ENP141": {
+      "nome": "Controle Estatistico de Qualidade",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ENP022"
+      ],
+      "periodo": 7,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP701": {
+      "nome": "Engenharia de Processos Mecanicos",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA700"
+      ],
+      "periodo": 7,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    },
+    "ENP119": {
+      "nome": "Logistica",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 8,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1200
+    },
+    "ENP123": {
+      "nome": "Planejamento e Controle de Producao II",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ENP122"
+      ],
+      "periodo": 8,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP159": {
+      "nome": "Sistema de Desenvolvimento de Produto",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ENP004",
+        "ENP023",
+        "ENP157"
+      ],
+      "periodo": 8,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ENP534": {
+      "nome": "Gestao de Projetos",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ENP017",
+        "ENP122",
+        "ENP154"
+      ],
+      "periodo": 8,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ATV029": {
+      "nome": "Elaboracao de Projeto de Monografia",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 9,
+      "chs": "30",
+      "cha": 36,
+      "aulas": {
+        "t": 2,
+        "p": 0
+      },
+      "horas_minimas": 2100
+    },
+    "CSI009": {
+      "nome": "Fundamentos de Sistemas de Informacao",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 9,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 2100
+    },
+    "ENP028": {
+      "nome": "Gestao da Cadeia de Suprimentos",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ENP119"
+      ],
+      "periodo": 9,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP158": {
+      "nome": "Modelagem de Sistemas Produtivos e Logisticos I",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA020",
+        "ENP119",
+        "ENP122",
+        "ENP160"
+      ],
+      "periodo": 9,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ENP029": {
+      "nome": "Gestao Ambiental",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 10,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 2100
+    },
+    "ENP156": {
+      "nome": "Gestao de Servicos",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "ENP014",
+        "ENP017",
+        "ENP154"
+      ],
+      "periodo": 10,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP161": {
+      "nome": "Simulacao a Eventos Discretos",
+      "obrigatoria": true,
+      "prerequisitos": [
+        "CEA012",
+        "CSI428",
+        "ENP160"
+      ],
+      "periodo": 10,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "CSI457": {
+      "nome": "Inteligencia Artificial",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1500
+    },
+    "CSI485": {
+      "nome": "Engenharia de Software I",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1500
+    },
+    "CSI486": {
+      "nome": "Engenharia de Software II",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1500
+    },
+    "ENP011": {
+      "nome": "Analise Ergonomica do Trabalho",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP005"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP018": {
+      "nome": "Redes de Empresas",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP025"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP027": {
+      "nome": "Automacao de Sistema de Producao",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1500
+    },
+    "ENP126": {
+      "nome": "Gerencia de Recursos Humanos",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1500
+    },
+    "ENP129": {
+      "nome": "Administracao Financeira",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1500
+    },
+    "ENP460": {
+      "nome": "Gestao da Informacao",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1500
+    },
+    "ENP524": {
+      "nome": "Topicos em Gestao Estrategica",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP022",
+        "ENP025"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP525": {
+      "nome": "Organizacao Industrial",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP019"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP526": {
+      "nome": "Planejamento de Experimentos Industriais",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "CEA020"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ENP527": {
+      "nome": "Engenharia de Processos, Riscos e Perdas",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1500
+    },
+    "ENP529": {
+      "nome": "Estrategia de Producao",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP017",
+        "ENP122",
+        "ENP154"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP530": {
+      "nome": "Gestao por Processos",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "CSI009",
+        "ENP022",
+        "ENP025"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP533": {
+      "nome": "Topicos em Gestao da Producao",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 2100
+    },
+    "ENP536": {
+      "nome": "Topicos em Projeto do Produto",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1500
+    },
+    "ENP537": {
+      "nome": "Econometria",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1500
+    },
+    "ENP541": {
+      "nome": "Ergonomia das Situacoes Reais",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP019"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP542": {
+      "nome": "Ergonomia Cognitiva e Engenharia do Conhecimento",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP019"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP543": {
+      "nome": "Psicologia Ergonomica",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP019"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP544": {
+      "nome": "Programacao Nao Linear",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1500
+    },
+    "ENP545": {
+      "nome": "Gestao da Inovacao e Tecnologia",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1500
+    },
+    "ENP546": {
+      "nome": "Planejamento Estrategico: Implantacao e Controle",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP154"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP547": {
+      "nome": "Processos Decisorios",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP019",
+        "ENP154"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP548": {
+      "nome": "Teoria da Estrategia",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP154"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP549": {
+      "nome": "Economia Politica do Poder",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP019"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP550": {
+      "nome": "Gestao de Projetos Solidarios",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1500
+    },
+    "ENP551": {
+      "nome": "Seguranca do Trabalho e Ergonomia da Atividade",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP019"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP552": {
+      "nome": "Ergonomia, Cognicao e Acao",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP019"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP553": {
+      "nome": "Prevencao ao Erro Humano em Sistemas Produtivos",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP019"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP554": {
+      "nome": "Seguranca Comportamental no Trabalho",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP019"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP555": {
+      "nome": "Relacoes de Trabalho",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP014",
+        "ENP017"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP556": {
+      "nome": "Engenharia do Trabalho",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP005"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1500
+    },
+    "ENP557": {
+      "nome": "Heuristicas e Metaheuristicas",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "CSI428",
+        "ENP160"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ENP558": {
+      "nome": "Programacao Dinamica",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "CEA012",
+        "CSI428",
+        "ENP160"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ENP559": {
+      "nome": "Teoria dos Jogos",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "CEA012",
+        "ENP015",
+        "ENP023",
+        "ENP160"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ENP560": {
+      "nome": "Otimizacao em Redes",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP160"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ENP561": {
+      "nome": "Modelagem de Sistemas Produtivos e Logisticos II",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP160"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      }
+    },
+    "ENP562": {
+      "nome": "Custeio Baseado em Atividades",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "CEA020",
+        "ENP155"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP563": {
+      "nome": "Investimentos sob Incerteza",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "CEA012",
+        "CEA020",
+        "ENP015",
+        "ENP023"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP564": {
+      "nome": "Mercado de Capitais Derivativos",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "CEA012",
+        "CEA020",
+        "ENP015",
+        "ENP023"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP565": {
+      "nome": "Metodos e Tecnicas Aplicados aos Sist de Producao",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP122",
+        "ENP123"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP566": {
+      "nome": "Energia e Meio Ambiente",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP152"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1500
+    },
+    "ENP567": {
+      "nome": "Metodos Estatisticos em Confiabilidade",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "CEA012",
+        "CEA020"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP568": {
+      "nome": "Topicos em Engenharia Organizacional",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP025"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP569": {
+      "nome": "Top em Logistica e Gestao da Cadeia de Suprimentos",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 2100
+    },
+    "ENP570": {
+      "nome": "Topicos em Pesquisa Operacional",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP160"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP571": {
+      "nome": "Topicos em Engenharia Economica",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "CEA012",
+        "CEA020"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP572": {
+      "nome": "Topicos em Engenharia da Sustentabilidade",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 2100
+    },
+    "ENP573": {
+      "nome": "Topicos em Engenharia da Qualidade",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 2100
+    },
+    "ENP574": {
+      "nome": "Sistemas de Apoio a Tomada de Decisao",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      },
+      "horas_minimas": 1500
+    },
+    "ENP575": {
+      "nome": "Empreendedorismo para Engenharia de Producao",
+      "obrigatoria": false,
+      "prerequisitos": [
+        "ENP017",
+        "ENP154",
+        "ENP155"
+      ],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 4,
+        "p": 0
+      }
+    },
+    "ENP576": {
+      "nome": "Otimizacao de Sistemas Grande Porte",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 3,
+        "p": 1
+      },
+      "horas_minimas": 1500
+    },
+    "LET966": {
+      "nome": "Introducao a Libras",
+      "obrigatoria": false,
+      "prerequisitos": [],
+      "periodo": null,
+      "chs": "60",
+      "cha": 72,
+      "aulas": {
+        "t": 2,
+        "p": 2
+      }
+    }
+  },
+  "atividades": [
+    {
+      "codigo": "ATV025",
+      "nome": "ESTAGIO SUPERVISIONADO",
+      "carater": "OBRIGATORIA",
+      "chs": "160",
+      "prerequisitos": [],
+      "periodo": null,
+      "horas_minimas": 1800
+    },
+    {
+      "codigo": "ATV030",
+      "nome": "MONOGRAFIA",
+      "carater": "OBRIGATORIA",
+      "chs": "180",
+      "prerequisitos": [],
+      "periodo": null
+    },
+    {
+      "codigo": "ATV100",
+      "nome": "ATIVIDADE ACADEMICO CIENTIFICO-CULTURAL",
+      "carater": "OBRIGATORIA",
+      "chs": "240",
+      "prerequisitos": [],
+      "periodo": null
+    }
+  ],
+  "integralizacao": {
+    "Disciplinas Obrigatórias Disciplinas Eletivas Disciplinas Optativas Disciplinas Facultativas Atividades": 2730,
+    "Total": 3610
+  }
+}

@@ -2,6 +2,7 @@ import { useEffect, useState, useMemo, useCallback } from 'react';
 import axios from 'axios';
 import styles from './MateriasTable.module.css';
 import type { CodigoGrade } from '../types/materia';
+import { BUILTIN_GRADES, getBuiltInGradeMeta, ICEA_COURSES } from '../utils/iceaGrades';
 
 export interface Materia {
   codigo: string;
@@ -17,6 +18,7 @@ interface MateriasResponse {
 export interface MateriasTableProps {
   grade?: CodigoGrade;
   onMudarGrade?: (novaGrade: CodigoGrade) => void;
+  materiasOverride?: Materia[];
 }
 
 export type TipoFiltro = 'todas' | 'obrigatorias' | 'eletivas';
@@ -31,7 +33,7 @@ function normalizarTexto(str: string): string {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
-export function MateriasTable({ grade = '2024_1', onMudarGrade }: MateriasTableProps) {
+export function MateriasTable({ grade = '2024_1', onMudarGrade, materiasOverride }: MateriasTableProps) {
   const [materias, setMaterias] = useState<Materia[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -47,6 +49,12 @@ export function MateriasTable({ grade = '2024_1', onMudarGrade }: MateriasTableP
 
   // Carregar dados da API
   const carregarMaterias = useCallback(async () => {
+    if (materiasOverride) {
+      setMaterias(materiasOverride);
+      setLoading(false);
+      setError(null);
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
@@ -69,7 +77,7 @@ export function MateriasTable({ grade = '2024_1', onMudarGrade }: MateriasTableP
     } finally {
       setLoading(false);
     }
-  }, [grade]);
+  }, [grade, materiasOverride]);
 
   useEffect(() => {
     carregarMaterias();
@@ -156,31 +164,45 @@ export function MateriasTable({ grade = '2024_1', onMudarGrade }: MateriasTableP
           <div>
             <h1 className={styles.mainTitle}>Grade Curricular de Matérias</h1>
             <p className={styles.subtitle}>
-              Engenharia de Computação — UFOP ({grade === '2023_2' ? 'Currículo até 2023/2' : 'Currículo a partir de 2024/1'})
+              {materiasOverride
+                ? 'Grade Importada via PDF — UFOP'
+                : (() => {
+                    const meta = getBuiltInGradeMeta(grade);
+                    return meta
+                      ? `${meta.cursoNome} — UFOP · ${meta.campus} (${meta.curriculoLabel})`
+                      : 'Campus João Monlevade (ICEA) — UFOP';
+                  })()}
             </p>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-            {onMudarGrade && (
+            {onMudarGrade && !materiasOverride && (
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <span style={{ fontSize: '0.85rem', color: '#9ca3af', fontWeight: 600 }}>Grade:</span>
+                <span style={{ fontSize: '0.85rem', color: 'var(--ufop-text-muted)', fontWeight: 700 }}>Curso / Currículo:</span>
                 <select
                   value={grade}
                   onChange={(e) => onMudarGrade(e.target.value as CodigoGrade)}
                   style={{
-                    backgroundColor: '#14161a',
-                    color: '#38bdf8',
-                    border: '1px solid #0284c7',
+                    backgroundColor: 'var(--ufop-surface)',
+                    color: 'var(--ufop-text)',
+                    border: '1px solid var(--ufop-outline-soft)',
                     borderRadius: '6px',
                     padding: '0.35rem 0.65rem',
                     fontSize: '0.85rem',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     cursor: 'pointer',
                   }}
                   aria-label="Selecionar Grade"
                 >
-                  <option value="2024_1">A partir de 2024/1 (Novo)</option>
-                  <option value="2023_2">Até 2023/2 (Antigo)</option>
+                  {ICEA_COURSES.map((course) => (
+                    <optgroup key={course.key} label={course.label}>
+                      {BUILTIN_GRADES.filter((g) => g.cursoKey === course.key).map((g) => (
+                        <option key={g.id} value={g.id}>
+                          {course.label} — {g.curriculoLabel}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
                 </select>
               </div>
             )}

@@ -1,0 +1,425 @@
+{
+  "curso": "INTELIGÊNCIA ARTIFICIAL (BACHARELADO) - 2026/1 (Currículo 1)",
+  "campus": "CAMPUS JOAO MONLEVADE",
+  "curriculo": "2026/1",
+  "disciplinas": {
+    "CSI101": {
+      "nome": "Programacao de Computadores I",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CEA050": {
+      "nome": "Calculo Diferencial e Integral I",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CEA049": {
+      "nome": "Geometria Analitica e Algebra Linear",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSIA02": {
+      "nome": "Inovacao e Empreendedorismo em IA",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSIA01": {
+      "nome": "Introducao a Inteligencia Artificial",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "30/0",
+      "cha": 36
+    },
+    "ENP101": {
+      "nome": "Introducao a Metodologia de Pesquisa",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 1,
+      "chs": "30/0",
+      "cha": 36
+    },
+    "CSI102": {
+      "nome": "Programacao de Computadores II",
+      "obrigatoria": true,
+      "prerequisitos": ["CSI101"],
+      "periodo": 2,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI103": {
+      "nome": "Algoritmos e Estruturas de Dados",
+      "obrigatoria": true,
+      "prerequisitos": ["CSI101"],
+      "periodo": 2,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CEA051": {
+      "nome": "Calculo Diferencial e Integral II",
+      "obrigatoria": true,
+      "prerequisitos": ["CEA050"],
+      "periodo": 2,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CEA055": {
+      "nome": "Estatistica e Probabilidade",
+      "obrigatoria": true,
+      "prerequisitos": ["CEA050"],
+      "periodo": 2,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI011": {
+      "nome": "Matematica Discreta",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 2,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSIA03": {
+      "nome": "Inteligencia Artificial Classica",
+      "obrigatoria": true,
+      "prerequisitos": ["CSI103"],
+      "periodo": 3,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI211": {
+      "nome": "Fundamentos e Organizacao de Computadores",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 3,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSIA04": {
+      "nome": "Aprendizado de Maquina I",
+      "obrigatoria": true,
+      "prerequisitos": ["CEA049", "CSI103"],
+      "periodo": 3,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI602": {
+      "nome": "Banco de Dados",
+      "obrigatoria": true,
+      "prerequisitos": ["CSI103"],
+      "periodo": 3,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CEAXX1": {
+      "nome": "Inferencia Estatistica",
+      "obrigatoria": true,
+      "prerequisitos": ["CEA055"],
+      "periodo": 3,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSIA05": {
+      "nome": "Redes Neurais Artificiais",
+      "obrigatoria": true,
+      "prerequisitos": ["CEA051", "CSIA04"],
+      "periodo": 4,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSIA06": {
+      "nome": "Ciencia de Dados",
+      "obrigatoria": true,
+      "prerequisitos": ["CEA055", "CSIA04"],
+      "periodo": 4,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSIA07": {
+      "nome": "Projeto e Analise de Algoritmos",
+      "obrigatoria": true,
+      "prerequisitos": ["CSI103", "CSI011"],
+      "periodo": 4,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI301": {
+      "nome": "Rede de Computadores",
+      "obrigatoria": true,
+      "prerequisitos": ["CSI101", "CSI211"],
+      "periodo": 4,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "ENPXX7": {
+      "nome": "Inteligencia Artificial para Otimizacao",
+      "obrigatoria": true,
+      "prerequisitos": ["CSIA03"],
+      "periodo": 4,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSIA08": {
+      "nome": "Introducao a Robotica",
+      "obrigatoria": true,
+      "prerequisitos": ["CSI101", "CSI211"],
+      "periodo": 5,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSIA09": {
+      "nome": "Engenharia de Dados",
+      "obrigatoria": true,
+      "prerequisitos": ["CSI602"],
+      "periodo": 5,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSIA10": {
+      "nome": "Engenharia de Software para IA",
+      "obrigatoria": true,
+      "prerequisitos": ["CSI102", "CSIA06"],
+      "periodo": 5,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSIA11": {
+      "nome": "Computacao Paralela e Distribuida",
+      "obrigatoria": true,
+      "prerequisitos": ["CSI301"],
+      "periodo": 5,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSIA12": {
+      "nome": "Aprendizagem de Maquina II",
+      "obrigatoria": true,
+      "prerequisitos": ["CSIA04", "CEAXX1"],
+      "periodo": 5,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI990": {
+      "nome": "Projeto Integrador I",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 5,
+      "chs": "30/0",
+      "cha": 36,
+      "horas_minimas": 1200
+    },
+    "CSIA13": {
+      "nome": "Processamento de Linguagem Natural",
+      "obrigatoria": true,
+      "prerequisitos": ["CSIA05"],
+      "periodo": 6,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSIA15": {
+      "nome": "Redes Neurais Profundas",
+      "obrigatoria": true,
+      "prerequisitos": ["CSIA05"],
+      "periodo": 6,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSIA14": {
+      "nome": "Programacao para Sistemas Embarcados e Tempo Real",
+      "obrigatoria": true,
+      "prerequisitos": ["CSIA11"],
+      "periodo": 6,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSIA16": {
+      "nome": "Mineracao de Dados",
+      "obrigatoria": true,
+      "prerequisitos": ["CSIA06", "CSIA09"],
+      "periodo": 6,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI991": {
+      "nome": "Projeto Integrador II",
+      "obrigatoria": true,
+      "prerequisitos": ["CSI990"],
+      "periodo": 6,
+      "chs": "90/0",
+      "cha": 108
+    },
+    "CSI608": {
+      "nome": "Programacao para Dispositivos Moveis",
+      "obrigatoria": true,
+      "prerequisitos": ["CSIA10"],
+      "periodo": 7,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSIA18": {
+      "nome": "Visao Computacional",
+      "obrigatoria": true,
+      "prerequisitos": ["CSIA05"],
+      "periodo": 7,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "ENPXX5": {
+      "nome": "Ciencia, Tecnologia e Sociedade",
+      "obrigatoria": true,
+      "prerequisitos": [],
+      "periodo": 7,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI992": {
+      "nome": "Trabalho de Conclusao de Curso I (TCC I)",
+      "obrigatoria": true,
+      "prerequisitos": ["ENP101"],
+      "periodo": 7,
+      "chs": "60/0",
+      "cha": 72,
+      "horas_minimas": 1800
+    },
+    "ENPXX6": {
+      "nome": "Teoria dos Jogos",
+      "obrigatoria": true,
+      "prerequisitos": ["CEAXX1", "CSIA07"],
+      "periodo": 8,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSIA19": {
+      "nome": "Sistemas Multiagentes",
+      "obrigatoria": true,
+      "prerequisitos": ["CSIA03", "CSIA08"],
+      "periodo": 8,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSIA17": {
+      "nome": "Aprendizado por Reforco",
+      "obrigatoria": true,
+      "prerequisitos": ["CSIA12", "CSIA15"],
+      "periodo": 8,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI997": {
+      "nome": "Trabalho de Conclusao de Curso II (TCC II)",
+      "obrigatoria": true,
+      "prerequisitos": ["CSI992"],
+      "periodo": 8,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI606": {
+      "nome": "Sistemas Web I",
+      "obrigatoria": false,
+      "prerequisitos": ["CSI102"],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI607": {
+      "nome": "Sistemas Web II",
+      "obrigatoria": false,
+      "prerequisitos": ["CSI606"],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI702": {
+      "nome": "Computacao Evolucionaria",
+      "obrigatoria": false,
+      "prerequisitos": ["CSIA03"],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI703": {
+      "nome": "Topicos Especiais em Inteligencia Artificial",
+      "obrigatoria": false,
+      "prerequisitos": ["CSIA04"],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI704": {
+      "nome": "Inteligencia Artificial Generativa e LLMs",
+      "obrigatoria": false,
+      "prerequisitos": ["CSIA13", "CSIA15"],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI705": {
+      "nome": "MLOps e Engenharia de Sistemas de IA em Producao",
+      "obrigatoria": false,
+      "prerequisitos": ["CSIA09", "CSIA10"],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI706": {
+      "nome": "Etica, Governanca e Direito em IA",
+      "obrigatoria": false,
+      "prerequisitos": ["CSIA01"],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI707": {
+      "nome": "Seguranca e Privacidade em Sistemas de IA",
+      "obrigatoria": false,
+      "prerequisitos": ["CSI301", "CSIA04"],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI708": {
+      "nome": "Processamento Digital de Imagens",
+      "obrigatoria": false,
+      "prerequisitos": ["CEA049", "CSI103"],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI709": {
+      "nome": "Computacao Grafica",
+      "obrigatoria": false,
+      "prerequisitos": ["CEA049", "CSI103"],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI710": {
+      "nome": "Internet das Coisas (IoT) e Edge AI",
+      "obrigatoria": false,
+      "prerequisitos": ["CSI301", "CSIA08"],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72
+    },
+    "CSI711": {
+      "nome": "Visualizacao de Dados",
+      "obrigatoria": false,
+      "prerequisitos": ["CSIA06"],
+      "periodo": null,
+      "chs": "60/0",
+      "cha": 72
+    }
+  }
+}

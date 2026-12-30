@@ -7,6 +7,7 @@ interface DisponiveisGrafoProps {
   materiasStatusMap: Map<string, MateriaStatus>;
   materiasMap: Map<string, Materia>;
   cursadas: Set<string>;
+  planejadas?: Set<string>;
   onToggleMateria: (novoSet: Set<string>) => void;
 }
 
@@ -32,29 +33,26 @@ export const DisponiveisGrafo: React.FC<DisponiveisGrafoProps> = ({
   materiasStatusMap,
   materiasMap,
   cursadas,
+  planejadas,
   onToggleMateria,
 }) => {
   const [filtro, setFiltro] = useState<GrafoFiltro>('disponiveis');
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
 
-  // Pan & Zoom
   const [zoom, setZoom] = useState(0.8);
   const [pan, setPan] = useState({ x: 40, y: 30 });
   const isDraggingRef = useRef(false);
   const lastMousePosRef = useRef({ x: 0, y: 0 });
 
-  const nodeWidth = 116;
-  const nodeHeight = 44;
-  const colGap = 165;
-  const rowGap = 58;
+  const nodeWidth = 122;
+  const nodeHeight = 46;
+  const colGap = 170;
+  const rowGap = 60;
 
-  // Filtragem e cálculo de posições
   const { nodes, edges, maxCols } = useMemo(() => {
-    // Determinar disciplinas a exibir
     const listaExibir: MateriaStatus[] = [];
     materiasStatusMap.forEach((m) => {
       if (filtro === 'disponiveis') {
-        // Exibe as disponíveis e seus pré-requisitos imediatos para contexto visual
         if (m.status === 'disponivel' || (m.status === 'cursada' && m.prerequisitos.length > 0)) {
           listaExibir.push(m);
         }
@@ -67,13 +65,16 @@ export const DisponiveisGrafo: React.FC<DisponiveisGrafoProps> = ({
       }
     });
 
-    // Mapear coluna de cada matéria
     const colunasMap = new Map<string, number>();
+    let highestPeriod = 10;
+    materiasStatusMap.forEach((m) => {
+      if (m.periodo && m.periodo > highestPeriod) highestPeriod = m.periodo;
+    });
+
     materiasStatusMap.forEach((m) => {
       if (m.periodo) {
         colunasMap.set(m.codigo, m.periodo);
       } else {
-        // Para eletivas: nível = max(período dos pré-requisitos) + 1
         let maxPrPeriod = 1;
         for (const pr of m.prerequisitos) {
           const prMat = materiasStatusMap.get(pr);
@@ -81,11 +82,10 @@ export const DisponiveisGrafo: React.FC<DisponiveisGrafoProps> = ({
             maxPrPeriod = prMat.periodo + 1;
           }
         }
-        colunasMap.set(m.codigo, Math.min(maxPrPeriod, 11));
+        colunasMap.set(m.codigo, Math.min(maxPrPeriod, highestPeriod + 1));
       }
     });
 
-    // Agrupar nós por coluna
     const nodesByCol: Record<number, MateriaStatus[]> = {};
     const codigosExibir = new Set(listaExibir.map((m) => m.codigo));
 
@@ -120,7 +120,6 @@ export const DisponiveisGrafo: React.FC<DisponiveisGrafoProps> = ({
       });
     });
 
-    // Construir arestas entre nós exibidos
     const edgesCalculadas: Edge[] = [];
     nodesCalculados.forEach((targetNode) => {
       for (const pr of targetNode.materia.prerequisitos) {
@@ -133,11 +132,9 @@ export const DisponiveisGrafo: React.FC<DisponiveisGrafoProps> = ({
 
           const dx = endX - startX;
           const control1X = startX + dx * 0.45;
-          const control1Y = startY;
           const control2X = startX + dx * 0.55;
-          const control2Y = endY;
 
-          const path = `M ${startX} ${startY} C ${control1X} ${control1Y}, ${control2X} ${control2Y}, ${endX} ${endY}`;
+          const path = `M ${startX} ${startY} C ${control1X} ${startY}, ${control2X} ${endY}, ${endX} ${endY}`;
           edgesCalculadas.push({
             id: `${pr}->${targetNode.codigo}`,
             source: pr,
@@ -151,7 +148,6 @@ export const DisponiveisGrafo: React.FC<DisponiveisGrafoProps> = ({
     return { nodes: nodesCalculados, edges: edgesCalculadas, maxCols: maxColCount };
   }, [materiasStatusMap, filtro]);
 
-  // Manipulação de clique no nó do grafo
   const handleNodeClick = (codigo: string) => {
     const isCursada = cursadas.has(codigo);
     if (!isCursada) {
@@ -165,9 +161,8 @@ export const DisponiveisGrafo: React.FC<DisponiveisGrafoProps> = ({
     }
   };
 
-  // Eventos de Pan (arrastar)
   const handleMouseDown = (e: React.MouseEvent) => {
-    if (e.button !== 0) return; // Apenas botão esquerdo
+    if (e.button !== 0) return;
     isDraggingRef.current = true;
     lastMousePosRef.current = { x: e.clientX, y: e.clientY };
   };
@@ -184,7 +179,6 @@ export const DisponiveisGrafo: React.FC<DisponiveisGrafoProps> = ({
     isDraggingRef.current = false;
   };
 
-  // Zoom
   const handleWheel = (e: React.WheelEvent) => {
     e.preventDefault();
     const zoomFactor = e.deltaY < 0 ? 1.1 : 0.9;
@@ -193,7 +187,6 @@ export const DisponiveisGrafo: React.FC<DisponiveisGrafoProps> = ({
 
   return (
     <div className={styles.graphContainer}>
-      {/* Barra de Controles do Grafo */}
       <div className={styles.controlsBar}>
         <div className={styles.filterGroup}>
           <button
@@ -208,7 +201,7 @@ export const DisponiveisGrafo: React.FC<DisponiveisGrafoProps> = ({
             className={`${styles.filterBtn} ${filtro === 'obrigatorias' ? styles.filterBtnActive : ''}`}
             onClick={() => setFiltro('obrigatorias')}
           >
-            Grafo Obrigatórias (1º a 10º)
+            Grafo Obrigatórias
           </button>
           <button
             type="button"
@@ -258,7 +251,6 @@ export const DisponiveisGrafo: React.FC<DisponiveisGrafoProps> = ({
         </div>
       </div>
 
-      {/* Canvas SVG Interativo */}
       <div
         className={styles.canvasWrapper}
         onMouseDown={handleMouseDown}
@@ -277,7 +269,7 @@ export const DisponiveisGrafo: React.FC<DisponiveisGrafoProps> = ({
               refY="3.5"
               orient="auto"
             >
-              <polygon points="0 0, 7 3.5, 0 7" fill="#3b4252" />
+              <polygon points="0 0, 7 3.5, 0 7" fill="#a89896" />
             </marker>
             <marker
               id="arrowhead-gold"
@@ -287,22 +279,21 @@ export const DisponiveisGrafo: React.FC<DisponiveisGrafoProps> = ({
               refY="3.5"
               orient="auto"
             >
-              <polygon points="0 0, 7 3.5, 0 7" fill="#f59e0b" />
+              <polygon points="0 0, 7 3.5, 0 7" fill="#8A4B00" />
             </marker>
             <marker
-              id="arrowhead-cyan"
+              id="arrowhead-wine"
               markerWidth="7"
               markerHeight="7"
               refX="6"
               refY="3.5"
               orient="auto"
             >
-              <polygon points="0 0, 7 3.5, 0 7" fill="#38bdf8" />
+              <polygon points="0 0, 7 3.5, 0 7" fill="#5B0211" />
             </marker>
           </defs>
 
           <g transform={`translate(${pan.x}, ${pan.y}) scale(${zoom})`}>
-            {/* Indicadores de Nível / Coluna de Período */}
             {Array.from({ length: maxCols }).map((_, i) => {
               const colNum = i + 1;
               const xPos = i * colGap + 40;
@@ -311,8 +302,8 @@ export const DisponiveisGrafo: React.FC<DisponiveisGrafoProps> = ({
                   key={colNum}
                   x={xPos + nodeWidth / 2}
                   y={25}
-                  fill="#4b5563"
-                  fontSize="13"
+                  fill="#6A5756"
+                  fontSize="12"
                   fontWeight="bold"
                   textAnchor="middle"
                 >
@@ -321,7 +312,6 @@ export const DisponiveisGrafo: React.FC<DisponiveisGrafoProps> = ({
               );
             })}
 
-            {/* Arestas (Fluxo de Dependência) */}
             {edges.map((edge) => {
               const isIncomingToHovered = hoveredNode === edge.target;
               const isOutgoingFromHovered = hoveredNode === edge.source;
@@ -335,7 +325,7 @@ export const DisponiveisGrafo: React.FC<DisponiveisGrafoProps> = ({
                   marker = 'url(#arrowhead-gold)';
                 } else if (isOutgoingFromHovered) {
                   edgeClass = `${styles.edgePath} ${styles.edgeHighlightOut}`;
-                  marker = 'url(#arrowhead-cyan)';
+                  marker = 'url(#arrowhead-wine)';
                 } else {
                   edgeClass = `${styles.edgePath} ${styles.edgeDimmed}`;
                 }
@@ -351,11 +341,12 @@ export const DisponiveisGrafo: React.FC<DisponiveisGrafoProps> = ({
               );
             })}
 
-            {/* Nós (Disciplinas) */}
             {nodes.map((n) => {
               const status = n.materia.status;
+              const isPlanejada = status !== 'cursada' && Boolean(planejadas?.has(n.codigo));
               let rectClass = styles.nodeBloqueada;
               if (status === 'cursada') rectClass = styles.nodeCursada;
+              else if (isPlanejada) rectClass = styles.nodePlanejada;
               else if (status === 'disponivel') rectClass = styles.nodeDisponivel;
 
               const isHovered = hoveredNode === n.codigo;
@@ -379,24 +370,22 @@ export const DisponiveisGrafo: React.FC<DisponiveisGrafoProps> = ({
                   <rect
                     width={n.width}
                     height={n.height}
-                    className={`${styles.nodeRect} ${rectClass} ${
-                      status === 'disponivel' ? styles.badgeDisponivelGlow : ''
-                    }`}
+                    className={`${styles.nodeRect} ${rectClass}`}
                     style={{
                       strokeWidth: isHovered ? 2.5 : undefined,
                     }}
                   />
                   <text
                     x={n.width / 2}
-                    y={17}
-                    className={styles.nodeTextCodigo}
+                    y={18}
+                    className={`${styles.nodeTextCodigo} ${isPlanejada ? styles.nodeTextLight : ''}`}
                   >
-                    {status === 'cursada' ? `✓ ${n.codigo}` : n.codigo}
+                    {status === 'cursada' ? `✓ ${n.codigo}` : isPlanejada ? `★ ${n.codigo}` : n.codigo}
                   </text>
                   <text
                     x={n.width / 2}
-                    y={32}
-                    className={styles.nodeTextNome}
+                    y={34}
+                    className={`${styles.nodeTextNome} ${isPlanejada ? styles.nodeTextLightSub : ''}`}
                   >
                     {nomeAbreviado}
                   </text>
@@ -407,7 +396,7 @@ export const DisponiveisGrafo: React.FC<DisponiveisGrafoProps> = ({
         </svg>
 
         <div className={styles.infoOverlay}>
-          Dica: Arraste para mover o grafo, use a roda do mouse para dar zoom. Clique em um nó para alternar cursada. Passe o mouse para ver os caminhos de pré-requisitos.
+          Dica: Arraste para mover o grafo, use a roda do mouse para zoom e clique no nó para alternar cursada.
         </div>
       </div>
     </div>

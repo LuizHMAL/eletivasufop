@@ -1,5 +1,5 @@
 from enum import Enum
-from typing import Optional, List
+from typing import Any, Dict, Optional, List
 from pydantic import BaseModel
 
 
@@ -9,6 +9,9 @@ class Materia(BaseModel):
     prerequisitos: list[str] = []
     obrigatoria: bool
     periodo: Optional[int] = None
+    chs: Optional[str] = None
+    cha: Optional[int] = None
+    horas_minimas: Optional[int] = None
 
     def __repr__(self):
         return f"{self.codigo} - {self.nome}"
@@ -30,6 +33,9 @@ class MateriaSimpleSelectResponse(BaseModel):
     obrigatoria: Optional[bool] = None
     prerequisitos: Optional[list[str]] = None
     periodo: Optional[int] = None
+    chs: Optional[str] = None
+    cha: Optional[int] = None
+    horas_minimas: Optional[int] = None
 
 
 class MateriaStatus(BaseModel):
@@ -38,6 +44,9 @@ class MateriaStatus(BaseModel):
     obrigatoria: bool
     prerequisitos: list[str] = []
     periodo: Optional[int] = None
+    chs: Optional[str] = None
+    cha: Optional[int] = None
+    horas_minimas: Optional[int] = None
     status: str  # "cursada" | "disponivel" | "bloqueada"
     prerequisitos_cumpridos: list[str] = []
     prerequisitos_faltantes: list[str] = []
@@ -47,6 +56,7 @@ class DisponiveisRequest(BaseModel):
     cursadas: list[str] = []
     auto_incluir_prerequisitos: bool = True
     grade: Optional[str] = "2024_1"
+    materias_custom: Optional[list[Materia]] = None
 
 
 class DisponiveisResponse(BaseModel):
@@ -74,3 +84,21 @@ class GradeInfo(BaseModel):
 class GradesResponse(BaseModel):
     grades: list[GradeInfo]
     grade_padrao: str = "2024_1"
+
+
+class ImportarPdfRequest(BaseModel):
+    filename: Optional[str] = "grade_ufop.pdf"
+    content_base64: str
+
+
+class GradeImportadaResponse(BaseModel):
+    id: str
+    curso: str
+    campus: str
+    curriculo: str
+    materias: list[Materia]
+    atividades: list[Dict[str, Any]] = []
+    integralizacao: Dict[str, int] = {}
+    total_materias: int
+    total_obrigatorias: int
+    total_eletivas: int

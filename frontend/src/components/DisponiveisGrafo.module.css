@@ -1,18 +1,18 @@
 .graphContainer {
-  background: #0b0c0e;
-  border: 1px solid #22252a;
+  background: var(--ufop-surface-bright);
+  border: 1px solid var(--ufop-outline-soft);
   border-radius: 12px;
   overflow: hidden;
   position: relative;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 2px 10px rgba(35, 25, 25, 0.06);
   display: flex;
   flex-direction: column;
 }
 
 .controlsBar {
-  background: #14161a;
+  background: var(--ufop-surface);
   padding: 0.75rem 1.25rem;
-  border-bottom: 1px solid #22252a;
+  border-bottom: 1px solid var(--ufop-outline-soft);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -24,27 +24,27 @@
 .filterGroup {
   display: flex;
   gap: 0.35rem;
-  background: #0b0c0e;
-  padding: 0.2rem;
-  border-radius: 6px;
+  background: var(--ufop-surface-container);
+  padding: 0.25rem;
+  border-radius: 8px;
+  flex-wrap: wrap;
 }
 
 .filterBtn {
   border: none;
   background: transparent;
   padding: 0.35rem 0.7rem;
-  border-radius: 4px;
+  border-radius: 5px;
   font-size: 0.8rem;
-  font-weight: 500;
-  color: #9ca3af;
+  font-weight: 700;
+  color: var(--ufop-text-muted);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .filterBtnActive {
-  background: #252830;
-  color: #f3f4f6;
-  font-weight: 600;
+  background: var(--ufop-primary);
+  color: #ffffff;
 }
 
 .zoomControls {
@@ -54,33 +54,32 @@
 }
 
 .zoomBtn {
-  background: #1e2229;
-  border: 1px solid #323842;
-  color: #cbd5e1;
+  background: var(--ufop-surface-bright);
+  border: 1px solid var(--ufop-outline-soft);
+  color: var(--ufop-text);
   width: 28px;
   height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 4px;
+  border-radius: 5px;
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.15s;
 }
 
 .zoomBtn:hover {
-  background: #2b313b;
-  color: #ffffff;
+  background: var(--ufop-surface-container);
 }
 
 .canvasWrapper {
   width: 100%;
-  height: 580px;
+  height: 560px;
   position: relative;
   cursor: grab;
   user-select: none;
-  background: radial-gradient(circle, #17191e 1px, transparent 1px);
+  background-color: var(--ufop-surface);
+  background-image: radial-gradient(circle, #d6c8c6 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -94,96 +93,97 @@
   display: block;
 }
 
-/* Edge styling */
 .edgePath {
   fill: none;
-  stroke: #2b303c;
+  stroke: #c7b8b6;
   stroke-width: 1.5;
   transition: stroke 0.2s, stroke-width 0.2s, opacity 0.2s;
 }
 
 .edgeHighlightIn {
-  stroke: #f59e0b;
-  stroke-width: 3;
+  stroke: var(--ufop-warning);
+  stroke-width: 2.8;
   opacity: 1;
 }
 
 .edgeHighlightOut {
-  stroke: #38bdf8;
-  stroke-width: 3;
+  stroke: var(--ufop-primary);
+  stroke-width: 2.8;
   opacity: 1;
 }
 
 .edgeDimmed {
-  opacity: 0.15;
+  opacity: 0.18;
 }
 
-/* Node styling */
 .nodeGroup {
   cursor: pointer;
-  transition: transform 0.15s;
-}
-
-.nodeGroup:hover {
-  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.2));
 }
 
 .nodeRect {
-  rx: 6;
-  ry: 6;
+  rx: 7;
+  ry: 7;
   transition: stroke 0.2s, fill 0.2s;
 }
 
 .nodeCursada {
-  fill: #064e3b;
-  stroke: #10b981;
-  stroke-width: 2;
+  fill: var(--ufop-success-bg);
+  stroke: var(--ufop-success);
+  stroke-width: 1.8;
 }
 
 .nodeDisponivel {
-  fill: #291c0a;
-  stroke: #f59e0b;
-  stroke-width: 2.2;
+  fill: var(--ufop-warning-bg);
+  stroke: var(--ufop-warning);
+  stroke-width: 2;
+}
+
+.nodePlanejada {
+  fill: var(--ufop-primary);
+  stroke: var(--ufop-primary-container);
+  stroke-width: 2;
 }
 
 .nodeBloqueada {
-  fill: #14161a;
-  stroke: #282b33;
+  fill: var(--ufop-surface-bright);
+  stroke: var(--ufop-outline-soft);
   stroke-width: 1.2;
 }
 
 .nodeTextCodigo {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
-  fill: #f3f4f6;
+  fill: var(--ufop-text);
   text-anchor: middle;
   pointer-events: none;
 }
 
 .nodeTextNome {
-  font-family: sans-serif;
+  font-family: var(--font-body);
   font-size: 8.5px;
-  fill: #9ca3af;
+  fill: var(--ufop-text-muted);
   text-anchor: middle;
   pointer-events: none;
 }
 
-.badgeDisponivelGlow {
-  filter: drop-shadow(0 0 6px #f59e0b);
+.nodeTextLight {
+  fill: #ffffff;
+}
+
+.nodeTextLightSub {
+  fill: rgba(255, 255, 255, 0.85);
 }
 
 .infoOverlay {
   position: absolute;
-  bottom: 1rem;
-  left: 1rem;
-  background: rgba(15, 17, 21, 0.9);
-  backdrop-filter: blur(6px);
-  border: 1px solid #282b33;
-  padding: 0.5rem 0.85rem;
+  bottom: 0.85rem;
+  left: 0.85rem;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--ufop-outline-soft);
+  padding: 0.45rem 0.8rem;
   border-radius: 6px;
-  font-size: 0.78rem;
-  color: #9ca3af;
+  font-size: 0.76rem;
+  color: var(--ufop-text-muted);
   pointer-events: none;
 }
-

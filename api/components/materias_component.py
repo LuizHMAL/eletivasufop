@@ -22,15 +22,45 @@ except ImportError:
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 GRADES_CONFIG = {
-    "2023_2": {
-        "file": "grade_2023_2.json",
-        "nome": "Até 2023/2 (Currículo 1)",
-        "subtitulo": "Currículo Tradicional (52 Obrigatórias, 56 Eletivas)",
-    },
     "2024_1": {
         "file": "grade_2024_1.json",
-        "nome": "A partir de 2024/1 (Currículo 2)",
+        "nome": "Eng. de Computação — A partir de 2024/1 (Currículo 2)",
         "subtitulo": "Novo Currículo (51 Obrigatórias, 79 Eletivas)",
+    },
+    "2023_2": {
+        "file": "grade_2023_2.json",
+        "nome": "Eng. de Computação — Até 2023/2 (Currículo 1)",
+        "subtitulo": "Currículo Tradicional (52 Obrigatórias, 56 Eletivas)",
+    },
+    "enp_2023_1": {
+        "file": "grade_enp_2023_1.json",
+        "nome": "Eng. de Produção — A partir de 2023/1 (Currículo 3)",
+        "subtitulo": "Currículo Atual ICEA (53 Obrigatórias, 93 Eletivas)",
+    },
+    "enp_2019_1": {
+        "file": "grade_enp_2019_1.json",
+        "nome": "Eng. de Produção — Até 2022/2 (2019/1, Currículo 2)",
+        "subtitulo": "Currículo Anterior ICEA (47 Obrigatórias, 55 Eletivas)",
+    },
+    "ee_2026_2": {
+        "file": "grade_ee_2026_2.json",
+        "nome": "Eng. Elétrica — Currículo Vigente (Currículo 2)",
+        "subtitulo": "Bacharelado ICEA (51 Obrigatórias, 42 Eletivas)",
+    },
+    "si_2024_1": {
+        "file": "grade_si_2024_1.json",
+        "nome": "Sistemas de Informação — A partir de 2024/1 (Currículo 3)",
+        "subtitulo": "Currículo Atual ICEA (39 Obrigatórias, 56 Eletivas)",
+    },
+    "si_2023_2": {
+        "file": "grade_si_2023_2.json",
+        "nome": "Sistemas de Informação — Até 2023/2 (Currículo 2)",
+        "subtitulo": "Currículo Anterior ICEA (38 Obrigatórias, 45 Eletivas)",
+    },
+    "ia_2026_1": {
+        "file": "grade_ia_2026_1.json",
+        "nome": "Inteligência Artificial — 2026/1 (Currículo 1)",
+        "subtitulo": "Novo Bacharelado ICEA (40 Obrigatórias, 12 Eletivas)",
     },
 }
 
@@ -41,6 +71,8 @@ def _normalize_grade_id(grade: Optional[str]) -> str:
     if not grade:
         return "2024_1"
     g = grade.strip().lower().replace("/", "_").replace("-", "_")
+    if g in GRADES_CONFIG:
+        return g
     if "2023" in g or "23" in g or "curriculo_1" in g or g == "1":
         return "2023_2"
     return "2024_1"
@@ -76,7 +108,10 @@ def get_materias(tipo: str = "todas", grade: str = "2024_1") -> Dict[str, Materi
             codigo=codigo,
             prerequisitos=m.get("prerequisitos", []),
             obrigatoria=m.get("obrigatoria", False),
-            periodo=m.get("periodo")
+            periodo=m.get("periodo"),
+            chs=m.get("chs"),
+            cha=m.get("cha"),
+            horas_minimas=m.get("horas_minimas"),
         )
 
     _cache[cache_key] = materias
@@ -105,9 +140,13 @@ def listar_grades() -> GradesResponse:
     return GradesResponse(grades=lista, grade_padrao="2024_1")
 
 
-def expandir_prerequisitos(codigos: Set[str], grade: str = "2024_1") -> Set[str]:
+def expandir_prerequisitos(
+    codigos: Set[str],
+    grade: str = "2024_1",
+    todas_override: Optional[Dict[str, Materia]] = None,
+) -> Set[str]:
     grade_id = _normalize_grade_id(grade)
-    todas = get_materias("todas", grade_id)
+    todas = todas_override if todas_override is not None else get_materias("todas", grade_id)
     resultado: Set[str] = set()
 
     def _visitar(cod: str):
@@ -133,17 +172,22 @@ def verificar_prerequisitos(materias_cursadas: Set[str], materia: Materia) -> bo
 def calcular_disponibilidade(
     cursadas_input: List[str],
     grade: str = "2024_1",
-    auto_incluir_prerequisitos: bool = True
+    auto_incluir_prerequisitos: bool = True,
+    materias_custom: Optional[List[Materia]] = None,
 ) -> DisponiveisResponse:
-    grade_id = _normalize_grade_id(grade)
-    todas = get_materias("todas", grade_id)
+    grade_id = grade if materias_custom else _normalize_grade_id(grade)
+    todas = (
+        {m.codigo.upper(): m for m in materias_custom}
+        if materias_custom
+        else get_materias("todas", grade_id)
+    )
 
     # Filtra apenas códigos válidos da grade selecionada
     codigos_validos = {c.upper() for c in cursadas_input if c.upper() in todas}
 
     # Expande dependências se requisitado
     if auto_incluir_prerequisitos:
-        cursadas_set = expandir_prerequisitos(codigos_validos, grade_id)
+        cursadas_set = expandir_prerequisitos(codigos_validos, grade_id, todas_override=todas)
     else:
         cursadas_set = set(codigos_validos)
 
@@ -175,6 +219,9 @@ def calcular_disponibilidade(
             obrigatoria=m.obrigatoria,
             prerequisitos=prereqs,
             periodo=m.periodo,
+            chs=m.chs,
+            cha=m.cha,
+            horas_minimas=m.horas_minimas,
             status=status,
             prerequisitos_cumpridos=cumpridos,
             prerequisitos_faltantes=faltantes,

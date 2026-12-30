@@ -1,4 +1,4 @@
-export type CodigoGrade = '2023_2' | '2024_1';
+export type CodigoGrade = string;
 
 export interface GradeInfo {
   id: CodigoGrade;
@@ -15,12 +15,26 @@ export interface Materia {
   obrigatoria: boolean;
   prerequisitos: string[];
   periodo?: number | null;
+  chs?: string | null;
+  cha?: number | null;
+  horas_minimas?: number | null;
 }
 
 export interface MateriaStatus extends Materia {
   status: 'cursada' | 'disponivel' | 'bloqueada';
   prerequisitos_cumpridos: string[];
   prerequisitos_faltantes: string[];
+}
+
+export interface GradeCustomizada {
+  id: string;
+  curso: string;
+  campus: string;
+  curriculo: string;
+  materias: Materia[];
+  atividades?: Array<Record<string, unknown>>;
+  integralizacao?: Record<string, number>;
+  criadoEm: string;
 }
 
 export interface DisponiveisResponse {

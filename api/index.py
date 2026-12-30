@@ -12,8 +12,10 @@ for p in [str(ROOT_DIR), str(CURRENT_DIR)]:
 
 try:
     from routes.materia_route import router as materias_router
+    from routes.avaliacoes_route import router as avaliacoes_router
 except ImportError:
     from api.routes.materia_route import router as materias_router
+    from api.routes.avaliacoes_route import router as avaliacoes_router
 
 # Instância explícita de FastAPI no nível superior do módulo (exigência do Vercel CLI)
 # Desabilita docs_url, redoc_url e openapi_url conforme requisitado
@@ -47,6 +49,8 @@ app.add_middleware(
 # Monta as rotas em / e também em /api para compatibilidade total
 app.include_router(materias_router)
 app.include_router(materias_router, prefix="/api")
+app.include_router(avaliacoes_router)
+app.include_router(avaliacoes_router, prefix="/api")
 
 
 @app.get("/")
