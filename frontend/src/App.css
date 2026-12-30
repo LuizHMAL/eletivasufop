@@ -343,6 +343,13 @@
   gap: 1.15rem;
   align-items: start;
   margin-bottom: 1.75rem;
+  width: 100%;
+  max-width: 100%;
+}
+
+.plannerWorkspace > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Right Detail Drawer */
@@ -542,11 +549,13 @@
 
 @media (max-width: 1120px) {
   .plannerWorkspace {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .detailDrawer {
     position: static;
+    width: 100%;
+    max-width: 100%;
   }
 }
 
@@ -558,20 +567,38 @@
 
 @media (max-width: 640px) {
   .navbar {
-    padding: 0.65rem 0.9rem;
+    padding: 0.65rem 0.75rem;
   }
 
   .mainContent {
-    padding: 0.9rem 0.65rem 1.5rem;
+    padding: 0.85rem 0.6rem 1.5rem;
+    overflow-x: hidden;
   }
 
   .kpiGrid {
-    grid-template-columns: 1fr 1fr;
-    gap: 0.6rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
   }
 
   .navRightActions {
     width: 100%;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 0.4rem;
+  }
+
+  .navTabs {
+    width: 100%;
+  }
+
+  .navTabBtn {
+    flex: 1;
+    text-align: center;
+    padding: 0.42rem 0.5rem;
+    font-size: 0.76rem;
+  }
+
+  .navActionBtn {
+    font-size: 0.74rem;
+    padding: 0.4rem 0.6rem;
   }
 }
