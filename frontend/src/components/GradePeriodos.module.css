@@ -233,11 +233,15 @@
 
 /* Columns Grid */
 .gridScrollWrapper {
+  display: block;
   width: 100%;
   max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: 0.65rem;
+  padding-bottom: 0.75rem;
+  scrollbar-color: var(--ufop-primary) var(--ufop-surface-container);
+  scrollbar-width: thin;
 }
 
 .gridColumns {
