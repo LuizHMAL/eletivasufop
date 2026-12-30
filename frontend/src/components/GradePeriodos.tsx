@@ -263,7 +263,7 @@ export const GradePeriodos: React.FC<GradePeriodosProps> = ({
               className={styles.importInlineBtn}
               onClick={onImportarPdf}
             >
-              + Importar PDF UFOP
+              + Importar (Sheets / JSON / PDF)
             </button>
           )}
 

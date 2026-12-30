@@ -5,21 +5,26 @@ import './ModalsAndAdmin.css';
 interface ImportHistoryModalProps {
   open: boolean;
   apiBaseUrl: string;
+  importingPdf?: boolean;
   onClose: () => void;
   onParsedContent: (filename: string, rawContent: string) => void;
+  onSelectPdfFile?: (file: File) => void;
 }
 
 export const ImportHistoryModal: React.FC<ImportHistoryModalProps> = ({
   open,
   apiBaseUrl,
+  importingPdf = false,
   onClose,
   onParsedContent,
+  onSelectPdfFile,
 }) => {
-  const [tab, setTab] = useState<'sheets' | 'arquivo'>('sheets');
+  const [tab, setTab] = useState<'sheets' | 'arquivo' | 'pdf'>('sheets');
   const [sheetsUrl, setSheetsUrl] = useState('');
   const [loading, setLoading] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const pdfInputRef = useRef<HTMLInputElement | null>(null);
 
   if (!open) return null;
 
@@ -94,8 +99,8 @@ export const ImportHistoryModal: React.FC<ImportHistoryModalProps> = ({
       <div className="ufopModalCard" onClick={(e) => e.stopPropagation()}>
         <div className="ufopModalHeader">
           <div>
-            <h3>Importar Matérias Cursadas</h3>
-            <p>Importe direto do Google Sheets, Excel (.xlsx), CSV ou JSON</p>
+            <h3>Importar Grade ou Histórico</h3>
+            <p>Escolha Google Sheets, Excel/CSV/JSON ou PDF oficial da UFOP</p>
           </div>
           <button type="button" className="ufopModalClose" onClick={onClose} aria-label="Fechar">
             ×
@@ -103,7 +108,7 @@ export const ImportHistoryModal: React.FC<ImportHistoryModalProps> = ({
         </div>
 
         <div className="ufopModalBody">
-          <div className="ufopTabRow">
+          <div className="ufopTabRow" style={{ gridTemplateColumns: '1fr 1fr 1fr' }}>
             <button
               type="button"
               className={`ufopTabBtn ${tab === 'sheets' ? 'ufopTabBtnActive' : ''}`}
@@ -112,7 +117,7 @@ export const ImportHistoryModal: React.FC<ImportHistoryModalProps> = ({
                 setErro(null);
               }}
             >
-              Google Sheets (Link)
+              Google Sheets
             </button>
             <button
               type="button"
@@ -122,7 +127,17 @@ export const ImportHistoryModal: React.FC<ImportHistoryModalProps> = ({
                 setErro(null);
               }}
             >
-              Arquivo (.xlsx / .csv / .json)
+              JSON / Planilha
+            </button>
+            <button
+              type="button"
+              className={`ufopTabBtn ${tab === 'pdf' ? 'ufopTabBtnActive' : ''}`}
+              onClick={() => {
+                setTab('pdf');
+                setErro(null);
+              }}
+            >
+              PDF UFOP
             </button>
           </div>
 
@@ -154,7 +169,7 @@ export const ImportHistoryModal: React.FC<ImportHistoryModalProps> = ({
                 {loading ? 'Lendo planilha do Google Sheets...' : 'Importar do Google Sheets'}
               </button>
             </form>
-          ) : (
+          ) : tab === 'arquivo' ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               <input
                 ref={fileInputRef}
@@ -180,6 +195,41 @@ export const ImportHistoryModal: React.FC<ImportHistoryModalProps> = ({
               <div className="ufopHelpBox">
                 Você pode subir uma planilha com os códigos das disciplinas já cursadas ou um arquivo{' '}
                 <strong>.json</strong> exportado anteriormente pelo Eletivas UFOP.
+              </div>
+            </div>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+              <input
+                ref={pdfInputRef}
+                type="file"
+                accept="application/pdf,.pdf"
+                style={{ display: 'none' }}
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  e.target.value = '';
+                  if (f && onSelectPdfFile) {
+                    onSelectPdfFile(f);
+                    onClose();
+                  }
+                }}
+              />
+              <div
+                className="ufopDropZone"
+                onClick={() => !importingPdf && pdfInputRef.current?.click()}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => e.key === 'Enter' && pdfInputRef.current?.click()}
+              >
+                <div style={{ fontWeight: 700, fontSize: '0.94rem', color: '#0f172a' }}>
+                  {importingPdf ? 'Lendo PDF da UFOP...' : 'Clique para enviar a Matriz Curricular em PDF'}
+                </div>
+                <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '0.3rem' }}>
+                  Aceita o PDF oficial de matriz curricular da PROGRAD / UFOP de qualquer curso
+                </div>
+              </div>
+              <div className="ufopHelpBox">
+                Ideal para carregar uma grade curricular de outro curso ou campus da UFOP que ainda não esteja na lista
+                padrão do ICEA.
               </div>
             </div>
           )}

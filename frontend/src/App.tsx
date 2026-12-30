@@ -348,12 +348,8 @@ export function App() {
     campusLabel: activeCampusLabel,
   } = resolveActiveGradeSummary(grade, activeCustomGrade);
 
-  // Upload de PDF UFOP
-  const handlePdfUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
-
+  // Upload de PDF UFOP (reutilizável tanto pelo input quanto pelo modal unificado)
+  const processPdfFile = async (file: File) => {
     setImportingPdf(true);
     setFeedback(null);
     try {
@@ -407,6 +403,13 @@ export function App() {
     } finally {
       setImportingPdf(false);
     }
+  };
+
+  const handlePdfUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    await processPdfFile(file);
   };
 
   // Importação de histórico a partir de Google Sheets, Excel (.xlsx), CSV ou JSON
@@ -504,8 +507,10 @@ export function App() {
       <ImportHistoryModal
         open={importModalOpen}
         apiBaseUrl={API_BASE_URL}
+        importingPdf={importingPdf}
         onClose={() => setImportModalOpen(false)}
         onParsedContent={handleParsedHistoryContent}
+        onSelectPdfFile={processPdfFile}
       />
 
       <FeedbackDownloadModal
@@ -563,20 +568,11 @@ export function App() {
           <button
             type="button"
             className="navActionBtn"
-            onClick={() => pdfInputRef.current?.click()}
-            disabled={importingPdf}
-            title="Importar matriz curricular oficial em PDF da UFOP"
-          >
-            {importingPdf ? 'Lendo PDF...' : 'Importar PDF UFOP'}
-          </button>
-
-          <button
-            type="button"
-            className="navActionBtn"
             onClick={() => setImportModalOpen(true)}
-            title="Importar do Google Sheets, Excel (.xlsx), CSV ou JSON para marcar cursadas automaticamente"
+            disabled={importingPdf}
+            title="Importar do Google Sheets, Excel (.xlsx), CSV, JSON ou PDF da UFOP"
           >
-            Importar Sheets / JSON
+            {importingPdf ? 'Lendo PDF...' : 'Importar (Sheets / JSON / PDF)'}
           </button>
 
           <div className="exportWrapper" ref={exportMenuRef}>
@@ -753,7 +749,7 @@ export function App() {
                 grade={grade}
                 customGrades={customGrades}
                 onMudarGrade={handleMudarGrade}
-                onImportarPdf={() => pdfInputRef.current?.click()}
+                onImportarPdf={() => setImportModalOpen(true)}
               />
 
               {/* Painel Lateral de Detalhes */}

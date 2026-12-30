@@ -44,8 +44,8 @@ GRADES_CONFIG = {
     },
     "ee_2026_2": {
         "file": "grade_ee_2026_2.json",
-        "nome": "Eng. Elétrica — Currículo Vigente (Currículo 2)",
-        "subtitulo": "Bacharelado ICEA (51 Obrigatórias, 42 Eletivas)",
+        "nome": "Eng. Elétrica — 2026/2 (Atual · Currículo 2)",
+        "subtitulo": "Currículo Atual ICEA (51 Obrigatórias, 42 Eletivas)",
     },
     "si_2024_1": {
         "file": "grade_si_2024_1.json",

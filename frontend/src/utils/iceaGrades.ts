@@ -53,7 +53,7 @@ export const BUILTIN_GRADES: CurriculoBuiltIn[] = [
     cursoNome: 'Engenharia Elétrica',
     cursoCurto: 'Eng. Elétrica',
     curriculoTag: '2026/2',
-    curriculoLabel: 'Currículo Vigente (Currículo 2)',
+    curriculoLabel: '2026/2 (Atual · Currículo 2)',
     campus: 'Campus João Monlevade (ICEA)',
   },
   {
@@ -61,8 +61,8 @@ export const BUILTIN_GRADES: CurriculoBuiltIn[] = [
     cursoKey: 'si',
     cursoNome: 'Sistemas de Informação',
     cursoCurto: 'Sistemas de Informação',
-    curriculoTag: '2025/2',
-    curriculoLabel: 'A partir de 2024/1 (Currículo 3)',
+    curriculoTag: '2024/1',
+    curriculoLabel: '2024/1 (Atual · Currículo 3)',
     campus: 'Campus João Monlevade (ICEA)',
   },
   {
