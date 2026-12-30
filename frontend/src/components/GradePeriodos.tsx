@@ -19,7 +19,6 @@ interface GradePeriodosProps {
   cursadas: Set<string>;
   planejadas?: Set<string>;
   onToggleMateria: (novoSet: Set<string>) => void;
-  onTogglePlanejada?: (codigo: string) => void;
   onSelectMateriaDetalhes?: (materia: MateriaStatus) => void;
   grade?: CodigoGrade;
   customGrades?: GradeCustomizada[];
@@ -33,14 +32,12 @@ export const GradePeriodos: React.FC<GradePeriodosProps> = ({
   cursadas,
   planejadas,
   onToggleMateria,
-  onTogglePlanejada,
   onSelectMateriaDetalhes,
   grade = '2024_1',
   customGrades = [],
   onMudarGrade,
   onImportarPdf,
 }) => {
-  const [modoClique, setModoClique] = React.useState<'cursada' | 'planejar'>('cursada');
   const { colunasPeriodos, periodosList } = useMemo(() => {
     const colunas: Record<number, MateriaStatus[]> = {};
     let maxPeriodo = 10;
@@ -68,19 +65,6 @@ export const GradePeriodos: React.FC<GradePeriodosProps> = ({
 
   const handleCardClick = (materia: MateriaStatus) => {
     const isCursada = cursadas.has(materia.codigo);
-
-    if (modoClique === 'planejar' && onTogglePlanejada) {
-      if (isCursada) {
-        // Permite trocar direto de cursada para planejada sem perder o fluxo
-        const atualizado = removeDependentSubjects(materia.codigo, cursadas, materiasMap);
-        onToggleMateria(atualizado);
-      }
-      onTogglePlanejada(materia.codigo);
-      if (onSelectMateriaDetalhes) {
-        onSelectMateriaDetalhes(materia);
-      }
-      return;
-    }
 
     if (!isCursada) {
       const novoSet = new Set(cursadas);
@@ -169,20 +153,6 @@ export const GradePeriodos: React.FC<GradePeriodosProps> = ({
           }
         }}
       >
-        {!isCursada && onTogglePlanejada && (
-          <button
-            type="button"
-            className={`${styles.planQuickBtn} ${isPlanejada ? styles.planQuickBtnActive : ''}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              onTogglePlanejada(materia.codigo);
-            }}
-            aria-label={isPlanejada ? `Remover ${materia.codigo} do planejamento` : `Planejar ${materia.codigo} para o próximo semestre`}
-            title={isPlanejada ? 'Remover do planejamento' : 'Planejar para o próximo semestre'}
-          >
-            {isPlanejada ? '★' : '☆'}
-          </button>
-        )}
         {onSelectMateriaDetalhes && (
           <button
             type="button"
@@ -304,25 +274,8 @@ export const GradePeriodos: React.FC<GradePeriodosProps> = ({
         </div>
       </div>
 
-      {/* Legenda, Modo de Clique e Ações Rápidas */}
+      {/* Legenda e Ações Rápidas */}
       <div className={styles.actionBar}>
-        <div className={styles.modeSwitch} role="group" aria-label="Modo de seleção na grade">
-          <button
-            type="button"
-            className={`${styles.modeBtn} ${modoClique === 'cursada' ? styles.modeBtnActive : ''}`}
-            onClick={() => setModoClique('cursada')}
-          >
-            Marcar Cursadas
-          </button>
-          <button
-            type="button"
-            className={`${styles.modeBtn} ${modoClique === 'planejar' ? styles.modeBtnPlanActive : ''}`}
-            onClick={() => setModoClique('planejar')}
-          >
-            Planejar Próximo Semestre
-          </button>
-        </div>
-
         <div className={styles.legendList}>
           <div className={styles.legendItem}>
             <span className={`${styles.legendDot} ${styles.dotCursada}`} />

@@ -313,7 +313,17 @@ export function App() {
   };
 
   const handleTogglePlanejada = (codigo: string) => {
-    if (cursadas.has(codigo)) return;
+    // Se estava marcada como cursada, desmarca automaticamente e move para planejada
+    if (cursadas.has(codigo)) {
+      const atualizado = removeDependentSubjects(codigo, cursadas, materiasMap);
+      setCursadas(atualizado);
+      setPlanejadas((prev) => {
+        const next = new Set(prev);
+        next.add(codigo);
+        return next;
+      });
+      return;
+    }
     setPlanejadas((prev) => {
       const next = new Set(prev);
       if (next.has(codigo)) next.delete(codigo);
@@ -739,7 +749,6 @@ export function App() {
                 cursadas={cursadas}
                 planejadas={planejadas}
                 onToggleMateria={handleToggleMateria}
-                onTogglePlanejada={handleTogglePlanejada}
                 onSelectMateriaDetalhes={(m) => setCodigoSelecionado(m.codigo)}
                 grade={grade}
                 customGrades={customGrades}
@@ -838,21 +847,19 @@ export function App() {
                           : 'Marcar como Cursada'}
                       </button>
 
-                      {!cursadas.has(materiaDetalhes.codigo) && (
-                        <button
-                          type="button"
-                          className={`drawerSecondaryBtn ${
-                            planejadas.has(materiaDetalhes.codigo)
-                              ? 'drawerSecondaryBtnActive'
-                              : ''
-                          }`}
-                          onClick={() => handleTogglePlanejada(materiaDetalhes.codigo)}
-                        >
-                          {planejadas.has(materiaDetalhes.codigo)
-                            ? '★ Remover do Planejamento'
-                            : '☆ Planejar para o Próximo Semestre'}
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        className={`drawerSecondaryBtn ${
+                          !cursadas.has(materiaDetalhes.codigo) && planejadas.has(materiaDetalhes.codigo)
+                            ? 'drawerSecondaryBtnActive'
+                            : ''
+                        }`}
+                        onClick={() => handleTogglePlanejada(materiaDetalhes.codigo)}
+                      >
+                        {!cursadas.has(materiaDetalhes.codigo) && planejadas.has(materiaDetalhes.codigo)
+                          ? 'Remover do Planejamento'
+                          : 'Planejar para o Próximo Semestre'}
+                      </button>
                     </div>
                   </>
                 ) : (
