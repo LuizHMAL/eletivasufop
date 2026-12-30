@@ -17,6 +17,7 @@ import {
   exportPlanAsCsv,
   exportPlanAsJson,
   exportPlanAsPrintablePdf,
+  extractImportMetadata,
   loadCustomGrades,
   loadPlanejadas,
   parseImportedHistoryFile,
@@ -412,26 +413,58 @@ export function App() {
     await processPdfFile(file);
   };
 
-  // Importação de histórico a partir de Google Sheets, Excel (.xlsx), CSV ou JSON
-  const handleParsedHistoryContent = (filename: string, rawContent: string) => {
+  // Importação inteligente: detecta automaticamente o curso/currículo correto (Sheets, XLSX, CSV ou JSON)
+  const handleParsedHistoryContent = async (filename: string, rawContent: string) => {
     try {
-      const result = parseImportedHistoryFile(filename, rawContent, materiasMap);
+      const meta = extractImportMetadata(filename, rawContent);
 
-      let nextGrades = customGrades;
       let targetGrade = grade;
-      if (result.gradeCustomizada) {
-        nextGrades = [
-          ...customGrades.filter((g) => g.id !== result.gradeCustomizada!.id),
-          result.gradeCustomizada,
+      let targetMateriasMap = materiasMap;
+      let nextCustomGrades = customGrades;
+      let switchedCourseLabel = '';
+
+      if (meta.gradeCustomizada) {
+        nextCustomGrades = [
+          ...customGrades.filter((g) => g.id !== meta.gradeCustomizada!.id),
+          meta.gradeCustomizada,
         ];
-        setCustomGrades(nextGrades);
-        saveCustomGrades(nextGrades);
-        targetGrade = result.gradeCustomizada.id;
+        setCustomGrades(nextCustomGrades);
+        saveCustomGrades(nextCustomGrades);
+        targetGrade = meta.gradeCustomizada.id;
+        targetMateriasMap = new Map(meta.gradeCustomizada.materias.map((m) => [m.codigo.toUpperCase(), m]));
         setGrade(targetGrade);
         localStorage.setItem('eletivasufop_grade', targetGrade);
-        setMaterias(result.gradeCustomizada.materias);
+        setMaterias(meta.gradeCustomizada.materias);
+        switchedCourseLabel = meta.gradeCustomizada.curso;
+      } else {
+        // Detecta automaticamente a grade correta no backend (pelo gradeId ou pelos códigos das disciplinas)
+        const detectRes = await axios.post<{
+          grade_id: string;
+          matched_count: number;
+          total_codes: number;
+          materias: Materia[];
+        }>(`${API_BASE_URL}/api/historico/detectar-grade`, {
+          codigos: meta.codigos,
+          grade_id: meta.gradeId || '',
+          grade_atual: grade,
+        });
+
+        const detectedId = detectRes.data.grade_id;
+        const detectedMats = detectRes.data.materias || [];
+        if (detectedId && detectedMats.length > 0) {
+          targetGrade = detectedId;
+          targetMateriasMap = new Map(detectedMats.map((m) => [m.codigo.toUpperCase(), m]));
+          if (detectedId !== grade) {
+            setGrade(detectedId);
+            localStorage.setItem('eletivasufop_grade', detectedId);
+            setMaterias(detectedMats);
+            setCodigoSelecionado(null);
+            switchedCourseLabel = resolveActiveGradeSummary(detectedId, null).cursoLabel;
+          }
+        }
       }
 
+      const result = parseImportedHistoryFile(filename, rawContent, targetMateriasMap);
       const nextCursadas = new Set(result.cursadas);
       const nextPlanejadas = new Set(result.planejadas);
       setCursadas(nextCursadas);
@@ -439,17 +472,19 @@ export function App() {
       localStorage.setItem(getStorageKey(targetGrade), JSON.stringify(Array.from(nextCursadas)));
       savePlanejadas(targetGrade, nextPlanejadas);
 
+      const prefix = switchedCourseLabel ? `Curso detectado: ${switchedCourseLabel} · ` : '';
       setFeedback({
         tipo: 'ok',
         texto:
           result.aviso ||
-          `Histórico importado (${filename}): ${nextCursadas.size} cursada(s) e ${nextPlanejadas.size} planejada(s) marcadas automaticamente.`,
+          `${prefix}Histórico importado (${filename}): ${nextCursadas.size} cursada(s) e ${nextPlanejadas.size} planejada(s) marcadas automaticamente.`,
       });
-    } catch {
-      setFeedback({
-        tipo: 'erro',
-        texto: 'Não foi possível interpretar o histórico. Use link do Google Sheets, Excel (.xlsx), CSV ou JSON.',
-      });
+    } catch (err: unknown) {
+      const detail =
+        axios.isAxiosError(err) && err.response?.data?.detail
+          ? String(err.response.data.detail)
+          : 'Não foi possível interpretar o histórico. Verifique se a planilha/JSON contém códigos válidos da UFOP.';
+      setFeedback({ tipo: 'erro', texto: detail });
     }
   };
 
@@ -473,7 +508,7 @@ export function App() {
       });
       setFeedback({ tipo: 'ok', texto: 'Obrigado pela avaliação! Backup JSON baixado com sucesso.' });
     } else if (formato === 'csv') {
-      exportPlanAsCsv(materiasStatusMap, planejadas, activeGradeLabel);
+      exportPlanAsCsv(materiasStatusMap, planejadas, activeGradeLabel, grade);
       setFeedback({ tipo: 'ok', texto: 'Obrigado pela avaliação! Planilha CSV baixada com sucesso.' });
     } else {
       exportPlanAsPrintablePdf(materiasStatusMap, planejadas, activeGradeLabel, activeCampusLabel);

@@ -275,3 +275,64 @@ async def importar_xlsx(request: Request):
         raise HTTPException(status_code=400, detail="Não foi possível ler o arquivo .xlsx enviado.") from exc
 
     return {"csv_text": csv_text, "filename": filename}
+
+
+@router.post("/historico/detectar-grade")
+async def detectar_grade_por_codigos(request: Request):
+    body = await request.json()
+    raw_codes = body.get("codigos") or []
+    hint_grade = (body.get("grade_id") or "").strip().lower()
+    current_grade = (body.get("grade_atual") or "2024_1").strip().lower()
+
+    codigos_set = {str(c).strip().upper() for c in raw_codes if str(c).strip()}
+    grades_info = listar_grades().grades
+    valid_ids = [g.id for g in grades_info]
+
+    # 1. Se o arquivo já informou explicitamente um grade_id válido (JSON ou CSV exportado pelo sistema)
+    if hint_grade in valid_ids:
+        mats = get_materias("todas", grade=hint_grade)
+        matched = len(codigos_set.intersection(mats.keys()))
+        return {
+            "grade_id": hint_grade,
+            "matched_count": matched,
+            "total_codes": len(codigos_set),
+            "materias": list(mats.values()),
+        }
+
+    if not codigos_set:
+        raise HTTPException(
+            status_code=400,
+            detail="Nenhum código de disciplina da UFOP encontrado na planilha. Verifique se o formato contém códigos como CSI101, CEA050, ELT552, etc.",
+        )
+
+    # 2. Pontua cada grade pelo número de códigos compatíveis (desempate: grade atual > currículos mais novos)
+    best_id = current_grade if current_grade in valid_ids else "2024_1"
+    best_score = (-1, -1)
+
+    for gid in valid_ids:
+        mats = get_materias("todas", grade=gid)
+        mat_keys = set(mats.keys())
+        matched_codes = codigos_set.intersection(mat_keys)
+        if not matched_codes:
+            continue
+        # Peso extra para códigos específicos (ex.: ELT, CSIA, ENP) que pertencem a menos grades
+        is_current = 1 if gid == current_grade else 0
+        # Prefere maior quantidade de códigos reconhecidos; em empate exato, prefere a grade atual
+        score = (len(matched_codes), is_current)
+        if score > best_score:
+            best_score = score
+            best_id = gid
+
+    if best_score[0] <= 0:
+        raise HTTPException(
+            status_code=400,
+            detail="Os códigos encontrados não correspondem a nenhuma grade integrada do ICEA/UFOP.",
+        )
+
+    mats_best = get_materias("todas", grade=best_id)
+    return {
+        "grade_id": best_id,
+        "matched_count": best_score[0],
+        "total_codes": len(codigos_set),
+        "materias": list(mats_best.values()),
+    }

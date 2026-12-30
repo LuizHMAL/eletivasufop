@@ -20,8 +20,47 @@ export interface PlanejamentoExportado {
 export interface ResultadoImportacaoHistorico {
   cursadas: string[];
   planejadas: string[];
+  gradeId?: string;
   gradeCustomizada?: GradeCustomizada;
   aviso?: string;
+}
+
+export function extractImportMetadata(filename: string, rawContent: string): {
+  gradeId?: string;
+  codigos: string[];
+  gradeCustomizada?: GradeCustomizada;
+} {
+  const lowerName = filename.toLowerCase();
+  const trimmed = rawContent.replace(/^\uFEFF/, '').trim();
+
+  if (lowerName.endsWith('.json') || trimmed.startsWith('{') || trimmed.startsWith('[')) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) {
+        return { codigos: parsed.map((c) => String(c).trim().toUpperCase()) };
+      }
+      const curs = Array.isArray(parsed.cursadas) ? parsed.cursadas : [];
+      const plan = Array.isArray(parsed.planejadas) ? parsed.planejadas : [];
+      const allCodes = Array.from(
+        new Set([...curs, ...plan].map((c) => String(c).trim().toUpperCase()))
+      );
+      return {
+        gradeId: typeof parsed.gradeId === 'string' ? parsed.gradeId : undefined,
+        codigos: allCodes,
+        gradeCustomizada: parsed.gradeCustomizada,
+      };
+    } catch {
+      return { codigos: [] };
+    }
+  }
+
+  // CSV / Sheets / XLSX convertido: procura coluna GradeId opcional + todos os códigos UFOP
+  const gradeMatch = trimmed.match(/\b(2024_1|2023_2|enp_2023_1|enp_2019_1|ee_2026_2|si_2024_1|si_2023_2|ia_2026_1)\b/i);
+  const codeMatches = trimmed.toUpperCase().match(CODE_REGEX) || [];
+  return {
+    gradeId: gradeMatch ? gradeMatch[1].toLowerCase() : undefined,
+    codigos: Array.from(new Set(codeMatches)),
+  };
 }
 
 export function loadCustomGrades(): GradeCustomizada[] {
@@ -104,7 +143,8 @@ function escapeCsvCell(value: string): string {
 export function exportPlanAsCsv(
   materiasStatusMap: Map<string, MateriaStatus>,
   planejadas: Set<string>,
-  cursoLabel: string
+  cursoLabel: string,
+  gradeId?: string
 ): void {
   const header = [
     'Codigo',
@@ -116,6 +156,7 @@ export function exportPlanAsCsv(
     'Prerequisitos',
     'Situacao',
     'Planejada',
+    'GradeId',
   ].join(';');
 
   const rows = Array.from(materiasStatusMap.values()).sort((a, b) => {
@@ -142,6 +183,7 @@ export function exportPlanAsCsv(
       m.prerequisitos.join(' '),
       situacao,
       isPlanejada,
+      gradeId || '',
     ]
       .map(escapeCsvCell)
       .join(';');
