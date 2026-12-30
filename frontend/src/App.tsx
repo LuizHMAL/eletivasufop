@@ -606,7 +606,7 @@ export function App() {
                 <span className="brandTag">{activeCurriculoTag}</span>
               </div>
               <span className="brandSubtitle">
-                {activeGradeLabel} · {activeCampusLabel}
+                {activeGradeLabel.replace(/\s*[—-]\s*\d{4}\/\d\s*$/, '')} · {activeCampusLabel}
               </span>
             </div>
           </div>
@@ -785,19 +785,6 @@ export function App() {
                   >
                     + Sheets/JSON
                   </button>
-                  {cursadas.size > 0 && (
-                    <button
-                      type="button"
-                      className="kpiMiniBtn"
-                      style={{ color: 'var(--ufop-error)' }}
-                      onClick={() => {
-                        setCursadas(new Set());
-                        setPlanejadas(new Set());
-                      }}
-                    >
-                      Limpar
-                    </button>
-                  )}
                 </div>
               </div>
             </section>
