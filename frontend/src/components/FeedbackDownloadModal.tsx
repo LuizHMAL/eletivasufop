@@ -54,6 +54,11 @@ export const FeedbackDownloadModal: React.FC<FeedbackDownloadModalProps> = ({
       return;
     }
 
+    if (compartilharNome && !nome.trim()) {
+      setErro('Informe seu nome para concluir a autorização de divulgação ou desmarque a opção para enviar de forma anônima.');
+      return;
+    }
+
     setSubmitting(true);
     try {
       await axios.post(`${apiBaseUrl}/api/avaliacoes`, {
@@ -154,19 +159,21 @@ export const FeedbackDownloadModal: React.FC<FeedbackDownloadModalProps> = ({
               disabled={submitting}
             />
             <span>
-              <strong>Quero compartilhar meu nome</strong> junto com minha avaliação (se desmarcado, sua avaliação fica
-              anônima).
+              <strong>Termo de Consentimento — Autorizo divulgar minha avaliação e meu nome</strong> como depoimento do
+              projeto (ex.: portfólio e LinkedIn). Meu e-mail <strong>nunca</strong> será exibido publicamente. Se
+              desmarcado, a avaliação permanece anônima.
             </span>
           </label>
 
           {compartilharNome && (
             <div className="ufopField">
-              <label htmlFor="fb-nome">Seu nome</label>
+              <label htmlFor="fb-nome">Seu nome completo ou como prefere aparecer *</label>
               <input
                 id="fb-nome"
                 type="text"
+                required
                 className="ufopInput"
-                placeholder="Ex.: Ana Paula"
+                placeholder="Ex.: Ana Paula Silva"
                 value={nome}
                 onChange={(e) => setNome(e.target.value)}
                 disabled={submitting}
@@ -178,6 +185,10 @@ export const FeedbackDownloadModal: React.FC<FeedbackDownloadModalProps> = ({
           <button type="submit" className="ufopPrimaryBtn" disabled={submitting}>
             {submitting ? 'Enviando e liberando download...' : `Enviar avaliação e baixar ${FORMAT_LABELS[formato]}`}
           </button>
+
+          <p style={{ margin: 0, fontSize: '0.73rem', color: '#64748b', textAlign: 'center', lineHeight: 1.4 }}>
+            Privacidade (LGPD): seu e-mail não será compartilhado nem divulgado publicamente.
+          </p>
         </form>
       </div>
     </div>
