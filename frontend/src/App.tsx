@@ -27,6 +27,7 @@ import {
 import { ImportHistoryModal } from './components/ImportHistoryModal';
 import { FeedbackDownloadModal, type ExportFormat } from './components/FeedbackDownloadModal';
 import { AdminFeedbackPanel } from './components/AdminFeedbackPanel';
+import { initAnalytics, trackEvent } from './utils/analytics';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || '';
 
@@ -210,6 +211,10 @@ export function App() {
 
   useEffect(() => {
     carregarMaterias(grade);
+    initAnalytics();
+    if (!isAdminRoute) {
+      trackEvent('page_view', { curso: resolveActiveGradeSummary(grade, activeCustomGrade).cursoLabel });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -227,6 +232,9 @@ export function App() {
     setPlanejadas(loadPlanejadas(novaGrade));
     setCodigoSelecionado(null);
     carregarMaterias(novaGrade);
+    trackEvent('troca_curso', {
+      curso: resolveActiveGradeSummary(novaGrade, customGrades.find((g) => g.id === novaGrade) || null).cursoLabel,
+    });
   };
 
   useEffect(() => {
@@ -353,12 +361,16 @@ export function App() {
         next.add(codigo);
         return next;
       });
+      trackEvent('planejar_materia', { curso: activeGradeLabel, alvo: codigo });
       return;
     }
     setPlanejadas((prev) => {
       const next = new Set(prev);
       if (next.has(codigo)) next.delete(codigo);
-      else next.add(codigo);
+      else {
+        next.add(codigo);
+        trackEvent('planejar_materia', { curso: activeGradeLabel, alvo: codigo });
+      }
       return next;
     });
   };
@@ -425,6 +437,7 @@ export function App() {
         tipo: 'ok',
         texto: `Grade importada: ${imported.curso} (${res.data.total_obrigatorias} obrigatórias, ${res.data.total_eletivas} eletivas).`,
       });
+      trackEvent('importacao', { curso: imported.curso, formato: 'pdf' });
     } catch (err: unknown) {
       const msg =
         axios.isAxiosError(err) && err.response?.data?.detail
@@ -503,6 +516,10 @@ export function App() {
       savePlanejadas(targetGrade, nextPlanejadas);
 
       const prefix = switchedCourseLabel ? `Curso detectado: ${switchedCourseLabel} · ` : '';
+      trackEvent('importacao', {
+        curso: switchedCourseLabel || activeGradeLabel,
+        formato: filename.split('.').pop()?.toLowerCase() || 'planilha',
+      });
       setFeedback({
         tipo: 'ok',
         texto:
@@ -524,6 +541,7 @@ export function App() {
   };
 
   const executeExportDownload = (formato: ExportFormat) => {
+    trackEvent('download', { curso: activeGradeLabel, formato });
     if (formato === 'json') {
       exportPlanAsJson({
         versao: 1,

@@ -17,6 +17,10 @@ LOCAL_STORE = DATA_DIR / "avaliacoes.json"
 TMP_STORE = Path("/tmp/avaliacoes_ufop.json")
 REDIS_KEY = "eletivasufop:avaliacoes:v1"
 
+LOCAL_METRICS_STORE = DATA_DIR / "metricas.json"
+TMP_METRICS_STORE = Path("/tmp/metricas_ufop.json")
+REDIS_METRICS_KEY = "eletivasufop:metricas:v1"
+
 
 class AvaliacaoCreate(BaseModel):
     email: str = Field(..., min_length=5, max_length=180)
@@ -216,3 +220,124 @@ def remover_avaliacao(item_id: str, x_admin_key: Optional[str] = Header(default=
         raise HTTPException(status_code=404, detail="Avaliação não encontrada.")
     _save_all(novos)
     return {"ok": True, "removido": item_id}
+
+
+# ==================== MÉTRICAS DE USO / ANALYTICS PRÓPRIO ====================
+class MetricaEventoCreate(BaseModel):
+    tipo: str = Field(..., min_length=2, max_length=60)
+    visitor_id: str = Field(default="anon", max_length=80)
+    session_id: str = Field(default="sess", max_length=80)
+    dispositivo: str = Field(default="desktop", max_length=20)
+    curso: Optional[str] = Field(default="", max_length=120)
+    alvo: Optional[str] = Field(default="", max_length=120)
+    formato: Optional[str] = Field(default="", max_length=40)
+
+
+def _metrics_file_path() -> Path:
+    if os.getenv("VERCEL"):
+        return TMP_METRICS_STORE
+    return LOCAL_METRICS_STORE
+
+
+def _load_metrics() -> List[dict]:
+    url, _ = _get_redis_config()
+    if url:
+        try:
+            raw = _redis_cmd(["GET", REDIS_METRICS_KEY])
+            if raw:
+                data = json.loads(raw)
+                if isinstance(data, list):
+                    return data
+            return []
+        except Exception:
+            pass
+    store = _metrics_file_path()
+    if store.exists():
+        try:
+            data = json.loads(store.read_text(encoding="utf-8"))
+            if isinstance(data, list):
+                return data
+        except Exception:
+            pass
+    return []
+
+
+def _save_metrics(events: List[dict]) -> None:
+    url, _ = _get_redis_config()
+    if url:
+        try:
+            _redis_cmd(["SET", REDIS_METRICS_KEY, json.dumps(events, ensure_ascii=False)])
+            return
+        except Exception:
+            pass
+    store = _metrics_file_path()
+    store.parent.mkdir(parents=True, exist_ok=True)
+    store.write_text(json.dumps(events, ensure_ascii=False), encoding="utf-8")
+
+
+@router.post("/metricas/evento")
+def registrar_evento_metrica(payload: MetricaEventoCreate):
+    events = _load_metrics()
+    events.insert(
+        0,
+        {
+            "tipo": payload.tipo.strip().lower(),
+            "visitor_id": payload.visitor_id.strip()[:80],
+            "session_id": payload.session_id.strip()[:80],
+            "dispositivo": "mobile" if payload.dispositivo == "mobile" else "desktop",
+            "curso": (payload.curso or "").strip()[:120],
+            "alvo": (payload.alvo or "").strip()[:120],
+            "formato": (payload.formato or "").strip().lower()[:40],
+            "criado_em": datetime.now(timezone.utc).isoformat(),
+        },
+    )
+    # Mantém até 10.000 eventos recentes
+    _save_metrics(events[:10000])
+    return {"ok": True}
+
+
+@router.get("/metricas/resumo")
+def obter_resumo_metricas(x_admin_key: Optional[str] = Header(default=None)):
+    expected = _get_admin_key()
+    if not x_admin_key or x_admin_key.strip() != expected:
+        raise HTTPException(status_code=401, detail="Chave de administrador inválida.")
+
+    events = _load_metrics()
+    visitantes = {e.get("visitor_id") for e in events if e.get("visitor_id")}
+    sessoes = {e.get("session_id") for e in events if e.get("session_id")}
+    page_views = sum(1 for e in events if e.get("tipo") == "page_view")
+    mobile_views = sum(1 for e in events if e.get("tipo") == "page_view" and e.get("dispositivo") == "mobile")
+    downloads = sum(1 for e in events if e.get("tipo") == "download")
+    importacoes = sum(1 for e in events if e.get("tipo") == "importacao")
+
+    cursos_count: dict[str, int] = {}
+    acoes_count: dict[str, int] = {}
+    for e in events:
+        t = e.get("tipo") or "outro"
+        acoes_count[t] = acoes_count.get(t, 0) + 1
+        c = (e.get("curso") or "").strip()
+        if c:
+            cursos_count[c] = cursos_count.get(c, 0) + 1
+
+    top_cursos = sorted(
+        [{"curso": k, "total": v} for k, v in cursos_count.items()],
+        key=lambda x: x["total"],
+        reverse=True,
+    )[:8]
+    top_acoes = sorted(
+        [{"acao": k, "total": v} for k, v in acoes_count.items()],
+        key=lambda x: x["total"],
+        reverse=True,
+    )[:8]
+
+    return {
+        "total_eventos": len(events),
+        "visitantes_unicos": len(visitantes),
+        "sessoes": len(sessoes),
+        "page_views": page_views,
+        "percentual_mobile": round((mobile_views / page_views) * 100, 1) if page_views > 0 else 0.0,
+        "downloads": downloads,
+        "importacoes": importacoes,
+        "top_cursos": top_cursos,
+        "top_acoes": top_acoes,
+    }

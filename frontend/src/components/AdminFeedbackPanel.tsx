@@ -16,6 +16,18 @@ interface AvaliacaoItem {
   criado_em: string;
 }
 
+interface MetricasResumo {
+  total_eventos: number;
+  visitantes_unicos: number;
+  sessoes: number;
+  page_views: number;
+  percentual_mobile: number;
+  downloads: number;
+  importacoes: number;
+  top_cursos: Array<{ curso: string; total: number }>;
+  top_acoes: Array<{ acao: string; total: number }>;
+}
+
 interface AdminFeedbackPanelProps {
   apiBaseUrl: string;
   onExit: () => void;
@@ -29,6 +41,7 @@ export const AdminFeedbackPanel: React.FC<AdminFeedbackPanelProps> = ({ apiBaseU
   const [items, setItems] = useState<AvaliacaoItem[]>([]);
   const [media, setMedia] = useState(0);
   const [storageMode, setStorageMode] = useState('');
+  const [metricas, setMetricas] = useState<MetricasResumo | null>(null);
   const [loading, setLoading] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [authenticated, setAuthenticated] = useState(false);
@@ -41,17 +54,25 @@ export const AdminFeedbackPanel: React.FC<AdminFeedbackPanelProps> = ({ apiBaseU
       setLoading(true);
       setErro(null);
       try {
-        const res = await axios.get<{
-          avaliacoes: AvaliacaoItem[];
-          total: number;
-          media_estrelas: number;
-          armazenamento: string;
-        }>(`${apiBaseUrl}/api/avaliacoes`, {
-          headers: { 'X-Admin-Key': chave.trim() },
-        });
+        const [res, metRes] = await Promise.all([
+          axios.get<{
+            avaliacoes: AvaliacaoItem[];
+            total: number;
+            media_estrelas: number;
+            armazenamento: string;
+          }>(`${apiBaseUrl}/api/avaliacoes`, {
+            headers: { 'X-Admin-Key': chave.trim() },
+          }),
+          axios
+            .get<MetricasResumo>(`${apiBaseUrl}/api/metricas/resumo`, {
+              headers: { 'X-Admin-Key': chave.trim() },
+            })
+            .catch(() => null),
+        ]);
         setItems(res.data.avaliacoes || []);
         setMedia(res.data.media_estrelas || 0);
         setStorageMode(res.data.armazenamento || '');
+        if (metRes?.data) setMetricas(metRes.data);
         setAuthenticated(true);
         sessionStorage.setItem(ADMIN_KEY_STORAGE, chave.trim());
       } catch (err: unknown) {
@@ -210,7 +231,56 @@ export const AdminFeedbackPanel: React.FC<AdminFeedbackPanelProps> = ({ apiBaseU
             </div>
             <div className="adminKpiLbl">Avaliações 4 ou 5 Estrelas</div>
           </div>
+          {metricas && (
+            <>
+              <div className="adminKpiCard">
+                <div className="adminKpiVal">{metricas.visitantes_unicos}</div>
+                <div className="adminKpiLbl">Visitantes Únicos ({metricas.page_views} acessos)</div>
+              </div>
+              <div className="adminKpiCard">
+                <div className="adminKpiVal">{metricas.percentual_mobile}%</div>
+                <div className="adminKpiLbl">Acessos via Celular (Mobile)</div>
+              </div>
+              <div className="adminKpiCard">
+                <div className="adminKpiVal">{metricas.importacoes}</div>
+                <div className="adminKpiLbl">Grades / Planilhas Importadas</div>
+              </div>
+            </>
+          )}
         </div>
+
+        {metricas && metricas.top_cursos.length > 0 && (
+          <div
+            style={{
+              background: 'rgba(255,255,255,0.06)',
+              border: '1px solid rgba(255,255,255,0.14)',
+              borderRadius: '14px',
+              padding: '1rem 1.2rem',
+              marginBottom: '1.25rem',
+            }}
+          >
+            <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#f8fafc', marginBottom: '0.6rem' }}>
+              Cursos mais acessados (interações registradas)
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+              {metricas.top_cursos.map((c) => (
+                <span
+                  key={c.curso}
+                  style={{
+                    background: 'rgba(255,255,255,0.12)',
+                    color: '#f8fafc',
+                    padding: '0.3rem 0.65rem',
+                    borderRadius: '999px',
+                    fontSize: '0.78rem',
+                    fontWeight: 600,
+                  }}
+                >
+                  {c.curso}: <strong>{c.total}</strong>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="adminChatFeed">
           {items.length === 0 ? (
