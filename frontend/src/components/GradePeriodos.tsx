@@ -115,9 +115,7 @@ export const GradePeriodos: React.FC<GradePeriodosProps> = ({
     return Array.from(cursadas).filter((c) => materiasMap.get(c)?.obrigatoria).length;
   }, [cursadas, materiasMap]);
 
-  const [periodoFiltro, setPeriodoFiltro] = React.useState<number | 'todos'>(() =>
-    typeof window !== 'undefined' && window.innerWidth <= 640 ? 1 : 'todos'
-  );
+  const [periodoFiltro, setPeriodoFiltro] = React.useState<number | 'todos'>('todos');
 
   const renderCard = (materia: MateriaStatus) => {
     const isCursada = materia.status === 'cursada';
