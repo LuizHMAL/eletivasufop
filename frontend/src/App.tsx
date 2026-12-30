@@ -477,7 +477,7 @@ export function App() {
       setFeedback({ tipo: 'ok', texto: 'Obrigado pela avaliação! Planilha CSV baixada com sucesso.' });
     } else {
       exportPlanAsPrintablePdf(materiasStatusMap, planejadas, activeGradeLabel, activeCampusLabel);
-      setFeedback({ tipo: 'ok', texto: 'Obrigado pela avaliação! PDF do planejamento aberto para salvar/imprimir.' });
+      setFeedback({ tipo: 'ok', texto: 'Obrigado pela avaliação! Arquivo PDF baixado automaticamente.' });
     }
   };
 
@@ -586,15 +586,15 @@ export function App() {
             {exportMenuOpen && (
               <div className="exportMenu">
                 <button type="button" className="exportMenuItem" onClick={() => requestExport('pdf')}>
-                  <span className="exportMenuTitle">Baixar Planejamento em PDF</span>
+                  <span className="exportMenuTitle">Baixar Planejamento em PDF (.pdf)</span>
                   <span className="exportMenuDesc">
-                    Relatório limpo com cursadas, planejadas e disponíveis.
+                    Download automático em PDF com cursadas, planejadas e disponíveis.
                   </span>
                 </button>
                 <button type="button" className="exportMenuItem" onClick={() => requestExport('csv')}>
-                  <span className="exportMenuTitle">Exportar Planilha (.csv)</span>
+                  <span className="exportMenuTitle">Planilha Google Sheets / Excel (.csv)</span>
                   <span className="exportMenuDesc">
-                    Abre no Excel/Google Sheets e permite reimportação das cursadas.
+                    Abre direto no Google Sheets ou Excel e permite reimportação.
                   </span>
                 </button>
                 <button type="button" className="exportMenuItem" onClick={() => requestExport('json')}>

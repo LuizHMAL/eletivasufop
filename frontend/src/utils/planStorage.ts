@@ -1,3 +1,5 @@
+import { jsPDF } from 'jspdf';
+import autoTable from 'jspdf-autotable';
 import type { GradeCustomizada, Materia, MateriaStatus } from '../types/materia';
 import { expandPrerequisites } from './materiaGraph';
 
@@ -173,68 +175,105 @@ export function exportPlanAsPrintablePdf(
   const planList = rows.filter((m) => planejadas.has(m.codigo) && m.status !== 'cursada');
   const disponiveis = rows.filter((m) => m.status === 'disponivel');
 
-  const esc = (s: string) =>
-    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const pageW = doc.internal.pageSize.getWidth();
 
-  const renderRows = (list: MateriaStatus[]) =>
-    list
-      .map(
-        (m) => `
-      <tr>
-        <td><strong>${esc(m.codigo)}</strong></td>
-        <td>${esc(m.nome)}</td>
-        <td>${m.obrigatoria ? `Obrigatória (${m.periodo || '-'}º)` : 'Eletiva'}</td>
-        <td>${m.chs || '60/0'}</td>
-        <td>${m.prerequisitos.join(', ') || '—'}</td>
-      </tr>`
-      )
-      .join('');
+  // Cabeçalho institucional UFOP
+  doc.setFillColor(109, 24, 32);
+  doc.rect(0, 0, pageW, 28, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(16);
+  doc.text('Planejamento de Matrícula — Eletivas UFOP', 14, 12);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9.5);
+  doc.text(
+    `${cursoLabel} · ${campusLabel} · Gerado em ${new Date().toLocaleDateString('pt-BR')}`,
+    14,
+    20
+  );
 
-  const html = `<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <title>Planejamento UFOP — ${esc(cursoLabel)}</title>
-  <style>
-    body { font-family: "Segoe UI", Arial, sans-serif; color: #1b1f3b; margin: 28px; }
-    h1 { color: #7a1c1c; margin: 0 0 4px; font-size: 22px; }
-    .sub { color: #555; font-size: 13px; margin-bottom: 18px; }
-    .kpis { display: flex; gap: 14px; margin-bottom: 20px; }
-    .kpi { flex: 1; border: 1px solid #d5dce8; border-left: 4px solid #7a1c1c; border-radius: 6px; padding: 10px 14px; }
-    .kpi strong { display: block; font-size: 20px; color: #1b1f3b; }
-    .kpi span { font-size: 12px; color: #555; }
-    h2 { font-size: 15px; color: #7a1c1c; border-bottom: 2px solid #7a1c1c; padding-bottom: 4px; margin: 20px 0 8px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 12px; }
-    th { background: #1b1f3b; color: #fff; text-align: left; padding: 7px 8px; }
-    td { border-bottom: 1px solid #e2e8f0; padding: 6px 8px; }
-    tr:nth-child(even) td { background: #f8fafc; }
-    @media print { body { margin: 14px; } }
-  </style>
-</head>
-<body>
-  <h1>Planejamento de Matrícula — Eletivas UFOP</h1>
-  <div class="sub">${esc(cursoLabel)} · ${esc(campusLabel)} · Gerado em ${new Date().toLocaleDateString('pt-BR')}</div>
-  <div class="kpis">
-    <div class="kpi"><strong>${cursadas.length}</strong><span>Disciplinas Cursadas</span></div>
-    <div class="kpi"><strong>${planList.length}</strong><span>Planejadas p/ Próximo Semestre</span></div>
-    <div class="kpi"><strong>${disponiveis.length}</strong><span>Disponíveis Agora</span></div>
-  </div>
-  ${planList.length > 0 ? `<h2>Planejadas para o Próximo Semestre (${planList.length})</h2><table><thead><tr><th>Código</th><th>Disciplina</th><th>Tipo</th><th>CHS</th><th>Pré-requisitos</th></tr></thead><tbody>${renderRows(planList)}</tbody></table>` : ''}
-  <h2>Disciplinas Disponíveis (${disponiveis.length})</h2>
-  <table><thead><tr><th>Código</th><th>Disciplina</th><th>Tipo</th><th>CHS</th><th>Pré-requisitos</th></tr></thead><tbody>${renderRows(disponiveis)}</tbody></table>
-  <h2>Disciplinas Já Cursadas (${cursadas.length})</h2>
-  <table><thead><tr><th>Código</th><th>Disciplina</th><th>Tipo</th><th>CHS</th><th>Pré-requisitos</th></tr></thead><tbody>${renderRows(cursadas)}</tbody></table>
-</body>
-</html>`;
+  // Cards de resumo (KPIs)
+  const kpiY = 34;
+  const kpiW = (pageW - 28 - 8) / 3;
+  const kpis = [
+    { val: String(cursadas.length), lbl: 'Disciplinas Cursadas' },
+    { val: String(planList.length), lbl: 'Planejadas p/ Próximo Semestre' },
+    { val: String(disponiveis.length), lbl: 'Disponíveis Agora' },
+  ];
+  kpis.forEach((k, idx) => {
+    const x = 14 + idx * (kpiW + 4);
+    doc.setFillColor(248, 250, 252);
+    doc.setDrawColor(203, 213, 225);
+    doc.rect(x, kpiY, kpiW, 17, 'FD');
+    doc.setFillColor(109, 24, 32);
+    doc.rect(x, kpiY, 2, 17, 'F');
+    doc.setTextColor(22, 26, 56);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(14);
+    doc.text(k.val, x + 5, kpiY + 8);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(71, 85, 105);
+    doc.text(k.lbl, x + 5, kpiY + 14);
+  });
 
-  const w = window.open('', '_blank', 'width=960,height=720');
-  if (w) {
-    w.document.open();
-    w.document.write(html);
-    w.document.close();
-    w.focus();
-    setTimeout(() => w.print(), 300);
+  let curY = 58;
+  const addSection = (title: string, list: MateriaStatus[]) => {
+    if (curY > 255) {
+      doc.addPage();
+      curY = 18;
+    }
+    doc.setTextColor(109, 24, 32);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11.5);
+    doc.text(`${title} (${list.length})`, 14, curY);
+    curY += 3;
+
+    if (list.length === 0) {
+      doc.setTextColor(100, 116, 139);
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(9);
+      doc.text('Nenhuma disciplina nesta categoria.', 14, curY + 5);
+      curY += 12;
+      return;
+    }
+
+    autoTable(doc, {
+      startY: curY,
+      margin: { left: 14, right: 14 },
+      head: [['Código', 'Disciplina', 'Tipo', 'CHS', 'Pré-requisitos']],
+      body: list.map((m) => [
+        m.codigo,
+        m.nome,
+        m.obrigatoria ? `Obrigatória (${m.periodo || '-'}º)` : 'Eletiva',
+        m.chs || '60/0',
+        m.prerequisitos.join(', ') || '—',
+      ]),
+      styles: { fontSize: 8.5, cellPadding: 2.4, textColor: [27, 31, 59] },
+      headStyles: { fillColor: [22, 26, 56], textColor: [255, 255, 255], fontStyle: 'bold' },
+      alternateRowStyles: { fillColor: [248, 250, 252] },
+      columnStyles: {
+        0: { cellWidth: 20, fontStyle: 'bold' },
+        2: { cellWidth: 32 },
+        3: { cellWidth: 15, halign: 'center' },
+        4: { cellWidth: 36 },
+      },
+    });
+
+    const lastAutoTable = (doc as unknown as { lastAutoTable?: { finalY?: number } }).lastAutoTable;
+    curY = (lastAutoTable?.finalY || curY + 20) + 9;
+  };
+
+  if (planList.length > 0) {
+    addSection('Planejadas para o Próximo Semestre', planList);
   }
+  addSection('Disciplinas Disponíveis', disponiveis);
+  addSection('Disciplinas Já Cursadas', cursadas);
+
+  const slug = sanitizeSlug(cursoLabel) || 'grade_ufop';
+  const datePart = new Date().toISOString().slice(0, 10);
+  doc.save(`planejamento_${slug}_${datePart}.pdf`);
 }
 
 function normalizeText(value: string): string {
